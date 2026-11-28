@@ -194,7 +194,7 @@ Alternatively, download the six model/configuration/tokenizer files shown above 
 
 Set `RERANKER_MODEL_PATH=../models/bge-reranker-v2-m3` in the repository root's `.env`. This is a **local folder path**, not a Hugging Face URL or model identifier. It must point to the directory containing `config.json`. Keeping weights outside the repository prevents accidental inclusion in a Git commit.
 
-The application loads this model with `local_files_only=True`: it will not fetch missing weights at startup. After downloading and configuring the path, restart the backend. If the model is absent or cannot load, the application uses hybrid retrieval without BGE reranking and returns a warning.
+The application loads this model with `local_files_only=True`: it will not fetch missing weights at startup. After downloading and configuring the path, restart the backend. If the model is absent or cannot load, the application uses hybrid retrieval without BGE reranking and returns a warning. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the model's license and citation.
 
 ### 4. Configure the environment
 
@@ -221,7 +221,7 @@ FRONTEND_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 COOKIE_SECURE=false
 ```
 
-Set `RERANKER_MODEL_PATH` explicitly: the code's existing fallback points to a sibling `RAGNotebook-master` directory, which a standalone clone does not provide. Relative model paths are resolved from the repository root. An absolute path is also supported.
+`RERANKER_MODEL_PATH` has no default; when it is unset or invalid, retrieval falls back to the fused hybrid ranking and the UI shows a warning. Relative model paths are resolved from the repository root. An absolute path is also supported.
 
 Existing process environment variables take precedence over `.env`. Restart the backend after changing configuration. Keep real credentials out of tracked files.
 
@@ -378,7 +378,7 @@ SweepWise/
 
 The `model/` directory contains application code, not the BGE weight files. The English corpus's `manifest.json` records translation provenance; only supported TXT/PDF documents are ingested as knowledge.
 
-Local runtime directories such as `storage/`, `chroma_db/`, and `logs/`, along with dependencies, build output, test files, and evaluation artifacts, are excluded from the Git upload. Build the frontend and initialize the indexes after cloning.
+Local runtime directories such as `storage/`, `chroma_db/`, and `logs/`, along with dependencies, build output, model weights, and generated evaluation runs, are excluded from the Git upload. Tests (`tests/`) and evaluation code, datasets and result summaries (`evaluation/`) are versioned; see [evaluation/RESULTS.md](evaluation/RESULTS.md). Build the frontend and initialize the indexes after cloning.
 
 <a id="troubleshooting"></a>
 
