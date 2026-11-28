@@ -10,7 +10,7 @@ are included in or redistributed by this repository.**
 | Component | Owner | License / terms | How SweepWise uses it |
 | --- | --- | --- | --- |
 | [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3) | Beijing Academy of Artificial Intelligence (BAAI) | Apache-2.0 | Local cross-encoder reranking of hybrid retrieval candidates. Downloaded separately by each user; loaded from `RERANKER_MODEL_PATH` with `local_files_only=True`. |
-| Qwen chat models (e.g. `qwen3-max`, `qwen-plus`) | Alibaba Cloud | DashScope service terms | Agent reasoning, tool calling and answer generation, called through the DashScope API with the user's own key. |
+| Qwen chat models (e.g. `qwen-max`, `qwen-plus`) | Alibaba Cloud | DashScope service terms | Agent reasoning, tool calling and answer generation, called through the DashScope API with the user's own key. |
 | DashScope text embeddings | Alibaba Cloud | DashScope service terms | Dense retrieval embeddings stored in a local Chroma index. |
 
 ### Getting the reranker
