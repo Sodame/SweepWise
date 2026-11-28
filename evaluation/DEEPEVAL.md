@@ -60,10 +60,9 @@ DEEPEVAL_JUDGE_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 
 ## 运行：先 4 条，再 100 条
 
-下面命令在**同一个 PowerShell 窗口**执行。生成和评分都需要联网并可能产生 API 费用；Ragas 的离线 ID 评分不产生这类费用。
+下面命令在**同一个 PowerShell 窗口**、从仓库根目录执行。生成和评分都需要联网并可能产生 API 费用；Ragas 的离线 ID 评分不产生这类费用。
 
 ```powershell
-cd "E:\桌面\项目汇总\LLM_Model\Agent-master"
 $runId = Get-Date -Format "yyyyMMdd-HHmmss"
 $retrievalRun = "evaluation/runs/bilingual-100-20261025/run.json"
 $qrels = "evaluation/artifacts/bilingual-100-20261025/qrels.draft.json"

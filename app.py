@@ -1,4 +1,4 @@
-﻿"""Start the FastAPI application; build frontend first for a single-port UI."""
+"""Start the FastAPI application; build frontend first for a single-port UI."""
 import uvicorn
 
 if __name__ == '__main__':
