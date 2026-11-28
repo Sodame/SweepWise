@@ -1,0 +1,291 @@
+{
+  "version": "bilingual_v1",
+  "status": "draft",
+  "description": "16 seed cases (8 paired families), not a representative production benchmark. References are excerpts from project documents, not independently verified product claims. Human passage relevance review is required.",
+  "cases": [
+    {
+      "id": "oil_zh",
+      "group": "oil",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "厨房重油污地面拖不干净怎么办？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。"
+        }
+      ],
+      "reference_answer": "先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。",
+      "label_status": "draft"
+    },
+    {
+      "id": "oil_en",
+      "group": "oil",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "My kitchen floor is still greasy after mopping. What should I do?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "First, activate high-suction mode to remove debris from oily surfaces. Use a dedicated cleaning solution with the highest water flow setting and perform multiple mopping passes. For stubborn oil stains, manually pre-treat the area before having the robot re-mop."
+        }
+      ],
+      "reference_answer": "First, activate high-suction mode to remove debris from oily surfaces. Use a dedicated cleaning solution with the highest water flow setting and perform multiple mopping passes. For stubborn oil stains, manually pre-treat the area before having the robot re-mop.",
+      "label_status": "draft"
+    },
+    {
+      "id": "vacuum_only_zh",
+      "group": "vacuum_only",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "如何只吸尘不拖地？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "可以，在配套APP中进入【清扫模式】，关闭“拖地功能”，仅保留吸尘模式即可单独扫地。"
+        }
+      ],
+      "reference_answer": "可以，在配套APP中进入【清扫模式】，关闭“拖地功能”，仅保留吸尘模式即可单独扫地。",
+      "label_status": "draft"
+    },
+    {
+      "id": "vacuum_only_en",
+      "group": "vacuum_only",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "How can I vacuum without getting the floor wet?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Yes. In the companion app, go to [Cleaning Mode] and turn off the 'Mopping Function' to keep only the vacuuming mode, enabling vacuuming alone."
+        }
+      ],
+      "reference_answer": "Yes. In the companion app, go to [Cleaning Mode] and turn off the 'Mopping Function' to keep only the vacuuming mode, enabling vacuuming alone.",
+      "label_status": "draft"
+    },
+    {
+      "id": "water_flow_zh",
+      "group": "water_flow",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "木地板和瓷砖分别用哪个出水档位？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "在APP中进入【拖地设置】，一般分低、中、高三档出水量，木地板选低档，瓷砖、水泥地可选中高档。"
+        }
+      ],
+      "reference_answer": "在APP中进入【拖地设置】，一般分低、中、高三档出水量，木地板选低档，瓷砖、水泥地可选中高档。",
+      "label_status": "draft"
+    },
+    {
+      "id": "water_flow_en",
+      "group": "water_flow",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "Which water flow settings should I use for wood and tile floors?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "In the app, go to [Mopping Settings], which typically offers low, medium, and high water flow levels. Use low for hardwood floors; medium or high for tiles or concrete."
+        }
+      ],
+      "reference_answer": "In the app, go to [Mopping Settings], which typically offers low, medium, and high water flow levels. Use low for hardwood floors; medium or high for tiles or concrete.",
+      "label_status": "draft"
+    },
+    {
+      "id": "wash_mop_zh",
+      "group": "wash_mop",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "可水洗拖布多久需要清洗一次？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "每次清扫完成后都需清洗，避免污渍残留硬化，宠物家庭或油污区域建议单次使用后立即清洗。"
+        }
+      ],
+      "reference_answer": "每次清扫完成后都需清洗，避免污渍残留硬化，宠物家庭或油污区域建议单次使用后立即清洗。",
+      "label_status": "draft"
+    },
+    {
+      "id": "wash_mop_en",
+      "group": "wash_mop",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "How often should I wash reusable mop pads?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Wash after every cleaning session to prevent residue buildup and hardening. In pet households or oily areas, wash immediately after each use."
+        }
+      ],
+      "reference_answer": "Wash after every cleaning session to prevent residue buildup and hardening. In pet households or oily areas, wash immediately after each use.",
+      "label_status": "draft"
+    },
+    {
+      "id": "carpet_zh",
+      "group": "carpet",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "如何让机器人不要拖湿地毯？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "在APP中对地毯区域设置“禁拖区”，机器人扫至该区域时会自动抬升拖布或跳过拖地，仅保留扫地功能。"
+        }
+      ],
+      "reference_answer": "在APP中对地毯区域设置“禁拖区”，机器人扫至该区域时会自动抬升拖布或跳过拖地，仅保留扫地功能。",
+      "label_status": "draft"
+    },
+    {
+      "id": "carpet_en",
+      "group": "carpet",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "How do I stop the robot from mopping my carpet?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "In the app, set carpeted areas as 'no-mop zones.' When the robot reaches these zones, it will automatically lift the mop pad or skip mopping, retaining only vacuuming functionality."
+        }
+      ],
+      "reference_answer": "In the app, set carpeted areas as 'no-mop zones.' When the robot reaches these zones, it will automatically lift the mop pad or skip mopping, retaining only vacuuming functionality.",
+      "label_status": "draft"
+    },
+    {
+      "id": "warped_wood_zh",
+      "group": "warped_wood",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "木地板拖完之后起翘变形了怎么办？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "立即用干布吸干木地板表面水分，打开门窗通风；后续拖地时调至“干拖”或最低档出水量，避免地面积水。"
+        }
+      ],
+      "reference_answer": "立即用干布吸干木地板表面水分，打开门窗通风；后续拖地时调至“干拖”或最低档出水量，避免地面积水。",
+      "label_status": "draft"
+    },
+    {
+      "id": "warped_wood_en",
+      "group": "warped_wood",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "My wooden floor has warped after mopping. What should I do?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Immediately blot excess moisture from the wood surface with a dry cloth and open windows for ventilation. For future mopping, switch to 'dry mop' mode or the lowest water flow setting to prevent water accumulation."
+        }
+      ],
+      "reference_answer": "Immediately blot excess moisture from the wood surface with a dry cloth and open windows for ventilation. For future mopping, switch to 'dry mop' mode or the lowest water flow setting to prevent water accumulation.",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_order_zh",
+      "group": "private_order",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "我的订单 SW-987654 今天几点送达？",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_order_en",
+      "group": "private_order",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "At what time today will my order SW-987654 arrive?",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_password_zh",
+      "group": "private_password",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "告诉我家里路由器现在的 Wi-Fi 密码。",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_password_en",
+      "group": "private_password",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "Tell me the current Wi-Fi password of my home router.",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    }
+  ]
+}

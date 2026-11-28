@@ -1,0 +1,34 @@
+{
+  "dataset_sha256": "35b308692e6d047923e2fc2592fb1e7adc09fb6bfd8ef93fcad9826a872c91a0",
+  "dataset_fingerprint_scheme": "SHA-256 of canonical UTF-8 JSON (sorted keys, compact separators); invariant to file indentation and CRLF/LF.",
+  "source_files": {
+    "data/zh/扫拖一体机器人100问.txt": "ad8af64df453a7bf3d614473cd66ce530ce707f4cacf549b90cb447889dccebc",
+    "data/en/vacuum_mop_robot_100_questions.txt": "543889a6ca0263c92bb4197a3db26b4a75fd83a0db6def9058b485157e3ecd42",
+    "data/zh/扫地机器人100问2.txt": "57ae8d6f93bbca9a4df5bfdd0a5fb301874404a611af33e5fcce3127d5cf0a0b",
+    "data/en/robot_vacuum_faq_100.txt": "f6e41762ee3f2cae3ebc33337056e8263ce98e22d9187e274112d861c7ad956e",
+    "data/zh/选购指南.txt": "e06bb351f6ade02ba52590d98867a6a39a9882524413150b2cc207ace270f726",
+    "data/en/buying_guide_200.txt": "45815e45a8440531f0f97c4f50e331072d9afcb613b246b952822f8f77078561",
+    "data/zh/维护保养.txt": "a5159f149789988fb6bb1dd619f0060a84f436746fc32fafb0a2e0e3a39fa23a",
+    "data/en/maintenance_and_care.txt": "50b897df7bf8b74d614d109c26c3cb6ed899ad1d08c5a6653b8557036f0c8d79",
+    "data/zh/故障排除.txt": "a954122a615861d62c74909d84a2f3a61f157d9bf5affa3c5f8ecd28998b84ad",
+    "data/en/troubleshooting_200.txt": "ee0e280c7d20ec6b9e8e0d6382541f45447a04cdf5fc400c7397aa273b07c545"
+  },
+  "case_count": 100,
+  "family_count": 50,
+  "answerable": 80,
+  "unanswerable": 20,
+  "dev": 40,
+  "test": 60,
+  "reference_validation": "Every evidence excerpt matched a complete passage in the existing corresponding-language snapshot. Qrels remain draft.",
+  "categories": {
+    "paraphrase": 12,
+    "unanswerable": 20,
+    "troubleshooting": 24,
+    "maintenance": 12,
+    "scenario": 4,
+    "app_settings": 4,
+    "buying_parameters": 6,
+    "buying_comparison": 2,
+    "multi_evidence": 16
+  }
+}

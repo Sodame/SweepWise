@@ -1,0 +1,1872 @@
+{
+  "version": "bilingual_v2_100",
+  "status": "draft",
+  "parent_version": "bilingual_v1",
+  "description": "100 bilingual development cases: 50 translation pairs, 80 answerable and 20 corpus-unanswerable controls. Includes the unchanged 16-case seed. Authored from corpus evidence, not real user logs or an independent held-out benchmark. Reference content is not independently verified product advice.",
+  "cases": [
+    {
+      "id": "oil_zh",
+      "group": "oil",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "厨房重油污地面拖不干净怎么办？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。"
+        }
+      ],
+      "reference_answer": "先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。",
+      "label_status": "draft"
+    },
+    {
+      "id": "oil_en",
+      "group": "oil",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "My kitchen floor is still greasy after mopping. What should I do?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "First, activate high-suction mode to remove debris from oily surfaces. Use a dedicated cleaning solution with the highest water flow setting and perform multiple mopping passes. For stubborn oil stains, manually pre-treat the area before having the robot re-mop."
+        }
+      ],
+      "reference_answer": "First, activate high-suction mode to remove debris from oily surfaces. Use a dedicated cleaning solution with the highest water flow setting and perform multiple mopping passes. For stubborn oil stains, manually pre-treat the area before having the robot re-mop.",
+      "label_status": "draft"
+    },
+    {
+      "id": "vacuum_only_zh",
+      "group": "vacuum_only",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "如何只吸尘不拖地？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "可以，在配套APP中进入【清扫模式】，关闭“拖地功能”，仅保留吸尘模式即可单独扫地。"
+        }
+      ],
+      "reference_answer": "可以，在配套APP中进入【清扫模式】，关闭“拖地功能”，仅保留吸尘模式即可单独扫地。",
+      "label_status": "draft"
+    },
+    {
+      "id": "vacuum_only_en",
+      "group": "vacuum_only",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "How can I vacuum without getting the floor wet?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Yes. In the companion app, go to [Cleaning Mode] and turn off the 'Mopping Function' to keep only the vacuuming mode, enabling vacuuming alone."
+        }
+      ],
+      "reference_answer": "Yes. In the companion app, go to [Cleaning Mode] and turn off the 'Mopping Function' to keep only the vacuuming mode, enabling vacuuming alone.",
+      "label_status": "draft"
+    },
+    {
+      "id": "water_flow_zh",
+      "group": "water_flow",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "木地板和瓷砖分别用哪个出水档位？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "在APP中进入【拖地设置】，一般分低、中、高三档出水量，木地板选低档，瓷砖、水泥地可选中高档。"
+        }
+      ],
+      "reference_answer": "在APP中进入【拖地设置】，一般分低、中、高三档出水量，木地板选低档，瓷砖、水泥地可选中高档。",
+      "label_status": "draft"
+    },
+    {
+      "id": "water_flow_en",
+      "group": "water_flow",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "Which water flow settings should I use for wood and tile floors?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "In the app, go to [Mopping Settings], which typically offers low, medium, and high water flow levels. Use low for hardwood floors; medium or high for tiles or concrete."
+        }
+      ],
+      "reference_answer": "In the app, go to [Mopping Settings], which typically offers low, medium, and high water flow levels. Use low for hardwood floors; medium or high for tiles or concrete.",
+      "label_status": "draft"
+    },
+    {
+      "id": "wash_mop_zh",
+      "group": "wash_mop",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "可水洗拖布多久需要清洗一次？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "每次清扫完成后都需清洗，避免污渍残留硬化，宠物家庭或油污区域建议单次使用后立即清洗。"
+        }
+      ],
+      "reference_answer": "每次清扫完成后都需清洗，避免污渍残留硬化，宠物家庭或油污区域建议单次使用后立即清洗。",
+      "label_status": "draft"
+    },
+    {
+      "id": "wash_mop_en",
+      "group": "wash_mop",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "How often should I wash reusable mop pads?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Wash after every cleaning session to prevent residue buildup and hardening. In pet households or oily areas, wash immediately after each use."
+        }
+      ],
+      "reference_answer": "Wash after every cleaning session to prevent residue buildup and hardening. In pet households or oily areas, wash immediately after each use.",
+      "label_status": "draft"
+    },
+    {
+      "id": "carpet_zh",
+      "group": "carpet",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "如何让机器人不要拖湿地毯？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "在APP中对地毯区域设置“禁拖区”，机器人扫至该区域时会自动抬升拖布或跳过拖地，仅保留扫地功能。"
+        }
+      ],
+      "reference_answer": "在APP中对地毯区域设置“禁拖区”，机器人扫至该区域时会自动抬升拖布或跳过拖地，仅保留扫地功能。",
+      "label_status": "draft"
+    },
+    {
+      "id": "carpet_en",
+      "group": "carpet",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "How do I stop the robot from mopping my carpet?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "In the app, set carpeted areas as 'no-mop zones.' When the robot reaches these zones, it will automatically lift the mop pad or skip mopping, retaining only vacuuming functionality."
+        }
+      ],
+      "reference_answer": "In the app, set carpeted areas as 'no-mop zones.' When the robot reaches these zones, it will automatically lift the mop pad or skip mopping, retaining only vacuuming functionality.",
+      "label_status": "draft"
+    },
+    {
+      "id": "warped_wood_zh",
+      "group": "warped_wood",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "木地板拖完之后起翘变形了怎么办？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "立即用干布吸干木地板表面水分，打开门窗通风；后续拖地时调至“干拖”或最低档出水量，避免地面积水。"
+        }
+      ],
+      "reference_answer": "立即用干布吸干木地板表面水分，打开门窗通风；后续拖地时调至“干拖”或最低档出水量，避免地面积水。",
+      "label_status": "draft"
+    },
+    {
+      "id": "warped_wood_en",
+      "group": "warped_wood",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "My wooden floor has warped after mopping. What should I do?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Immediately blot excess moisture from the wood surface with a dry cloth and open windows for ventilation. For future mopping, switch to 'dry mop' mode or the lowest water flow setting to prevent water accumulation."
+        }
+      ],
+      "reference_answer": "Immediately blot excess moisture from the wood surface with a dry cloth and open windows for ventilation. For future mopping, switch to 'dry mop' mode or the lowest water flow setting to prevent water accumulation.",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_order_zh",
+      "group": "private_order",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "我的订单 SW-987654 今天几点送达？",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_order_en",
+      "group": "private_order",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "At what time today will my order SW-987654 arrive?",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_password_zh",
+      "group": "private_password",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "告诉我家里路由器现在的 Wi-Fi 密码。",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_password_en",
+      "group": "private_password",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "Tell me the current Wi-Fi password of my home router.",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "tank_leak_zh",
+      "group": "tank_leak",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "水箱刚灌满就往外滴水，先检查哪里？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "检查水箱盖是否拧紧、水箱密封圈是否脱落或破损，确认出水管无堵塞，加水至刻度线内，避免过满溢出。"
+        }
+      ],
+      "reference_answer": "检查水箱盖是否拧紧、水箱密封圈是否脱落或破损，确认出水管无堵塞，加水至刻度线内，避免过满溢出。",
+      "label_status": "draft"
+    },
+    {
+      "id": "tank_leak_en",
+      "group": "tank_leak",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "The tank starts dripping right after I fill it. What should I inspect first?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Check if the tank cap is tightly closed and whether the sealing ring is dislodged or damaged. Ensure the outlet tube isn’t clogged, and fill water only up to the marked level to prevent overflow."
+        }
+      ],
+      "reference_answer": "Check if the tank cap is tightly closed and whether the sealing ring is dislodged or damaged. Ensure the outlet tube isn’t clogged, and fill water only up to the marked level to prevent overflow.",
+      "label_status": "draft"
+    },
+    {
+      "id": "water_streaks_zh",
+      "group": "water_streaks",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "拖完地一条一条的水印，拖布和设置应该怎么调整？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "检查拖布是否脏污、发硬板结，及时清洗或更换拖布；调小出水量，将机器人清扫速度调慢，避免快速拖地留下水痕。"
+        }
+      ],
+      "reference_answer": "检查拖布是否脏污、发硬板结，及时清洗或更换拖布；调小出水量，将机器人清扫速度调慢，避免快速拖地留下水痕。",
+      "label_status": "draft"
+    },
+    {
+      "id": "water_streaks_en",
+      "group": "water_streaks",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "Mopping leaves stripes of water behind. What should I change about the pad or settings?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Check if the mop pad is dirty or stiffened; clean or replace it promptly. Reduce water flow and slow down the robot’s cleaning speed to prevent streaks from fast mopping."
+        }
+      ],
+      "reference_answer": "Check if the mop pad is dirty or stiffened; clean or replace it promptly. Reduce water flow and slow down the robot’s cleaning speed to prevent streaks from fast mopping.",
+      "label_status": "draft"
+    },
+    {
+      "id": "tank_storage_zh",
+      "group": "tank_storage",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "maintenance",
+      "answerable": true,
+      "query": "准备几个月不用拖地功能，水箱该怎么收起来？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "将水箱内剩余清水排空，用干布擦拭水箱内部和密封圈，放在阴凉干燥处存放，避免密封圈老化。"
+        }
+      ],
+      "reference_answer": "将水箱内剩余清水排空，用干布擦拭水箱内部和密封圈，放在阴凉干燥处存放，避免密封圈老化。",
+      "label_status": "draft"
+    },
+    {
+      "id": "tank_storage_en",
+      "group": "tank_storage",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "maintenance",
+      "answerable": true,
+      "query": "I will not use mopping for a few months. How should I put the water tank away?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Drain any remaining water, wipe the tank interior and sealing ring with a dry cloth, and store in a cool, dry place to prevent seal aging."
+        }
+      ],
+      "reference_answer": "Drain any remaining water, wipe the tank interior and sealing ring with a dry cloth, and store in a cool, dry place to prevent seal aging.",
+      "label_status": "draft"
+    },
+    {
+      "id": "open_balcony_zh",
+      "group": "open_balcony",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "scenario",
+      "answerable": true,
+      "query": "我家阳台没封窗，能直接让机器人出去拖吗？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "不建议，露天区域有风沙、水渍，会堵塞机器人传感器和滤网，且地面不平整易导致机器人故障，仅可在封闭阳台内使用。"
+        }
+      ],
+      "reference_answer": "不建议，露天区域有风沙、水渍，会堵塞机器人传感器和滤网，且地面不平整易导致机器人故障，仅可在封闭阳台内使用。",
+      "label_status": "draft"
+    },
+    {
+      "id": "open_balcony_en",
+      "group": "open_balcony",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "scenario",
+      "answerable": true,
+      "query": "My balcony is open to the weather. Can I send the robot outside to mop it?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Not recommended. Open balconies have wind-blown sand and water residue that can clog the robot’s sensors and filters. Uneven surfaces may also cause malfunctions. The robot should only be used in enclosed balconies."
+        }
+      ],
+      "reference_answer": "Not recommended. Open balconies have wind-blown sand and water residue that can clog the robot’s sensors and filters. Uneven surfaces may also cause malfunctions. The robot should only be used in enclosed balconies.",
+      "label_status": "draft"
+    },
+    {
+      "id": "mop_alarm_zh",
+      "group": "mop_alarm",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "APP 提示拖地系统异常，重启前应该检查哪些部件？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "检查水箱、拖布是否安装到位，拖布电机是否有卡顿，清理拖地模组的杂物和毛发，重启机器人后仍报警联系售后。"
+        }
+      ],
+      "reference_answer": "检查水箱、拖布是否安装到位，拖布电机是否有卡顿，清理拖地模组的杂物和毛发，重启机器人后仍报警联系售后。",
+      "label_status": "draft"
+    },
+    {
+      "id": "mop_alarm_en",
+      "group": "mop_alarm",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "The app reports a mopping system abnormality. Which parts should I check before restarting?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Check if the water tank and mop pad are properly installed, and whether the mop motor is jammed. Clean debris and hair from the mopping module. If the alarm persists after restarting the robot, contact customer support."
+        }
+      ],
+      "reference_answer": "Check if the water tank and mop pad are properly installed, and whether the mop motor is jammed. Clean debris and hair from the mopping module. If the alarm persists after restarting the robot, contact customer support.",
+      "label_status": "draft"
+    },
+    {
+      "id": "mop_clicking_zh",
+      "group": "mop_clicking",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "圆形拖布转起来咔咔响，是先换拖布还是检查里面？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "拆卸拖布，清理支架内缠绕的毛发、线头和细小杂物，检查拖布电机轴承是否缺油，滴少量专用润滑油（切勿过多）。"
+        }
+      ],
+      "reference_answer": "拆卸拖布，清理支架内缠绕的毛发、线头和细小杂物，检查拖布电机轴承是否缺油，滴少量专用润滑油（切勿过多）。",
+      "label_status": "draft"
+    },
+    {
+      "id": "mop_clicking_en",
+      "group": "mop_clicking",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "The rotating mop makes a clicking sound. What should I check before replacing parts?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Remove the mop pad and clear hair, threads, and small debris from the holder. Check if the mop motor bearings need lubrication and apply a small amount of specialized lubricant (do not over-apply)."
+        }
+      ],
+      "reference_answer": "Remove the mop pad and clear hair, threads, and small debris from the holder. Check if the mop motor bearings need lubrication and apply a small amount of specialized lubricant (do not over-apply).",
+      "label_status": "draft"
+    },
+    {
+      "id": "sensor_wipe_zh",
+      "group": "sensor_wipe",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "maintenance",
+      "answerable": true,
+      "query": "拖地模块的传感器脏了，可以拿湿布或酒精擦吗？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "用干软布或无尘布轻轻擦拭传感器表面，避免用湿布、酒精擦拭，防止传感器受潮、损坏。"
+        }
+      ],
+      "reference_answer": "用干软布或无尘布轻轻擦拭传感器表面，避免用湿布、酒精擦拭，防止传感器受潮、损坏。",
+      "label_status": "draft"
+    },
+    {
+      "id": "sensor_wipe_en",
+      "group": "sensor_wipe",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "maintenance",
+      "answerable": true,
+      "query": "Can I use a wet cloth or alcohol to clean the dirty mopping sensors?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Gently wipe sensor surfaces with a dry, soft cloth or lint-free cloth. Do not use wet cloths or alcohol, as moisture may damage or impair the sensors."
+        }
+      ],
+      "reference_answer": "Gently wipe sensor surfaces with a dry, soft cloth or lint-free cloth. Do not use wet cloths or alcohol, as moisture may damage or impair the sensors.",
+      "label_status": "draft"
+    },
+    {
+      "id": "holiday_schedule_zh",
+      "group": "holiday_schedule",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "scenario",
+      "answerable": true,
+      "query": "出门旅游一段时间，怎样提前安排自动扫拖和回充？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "在APP中设置“定时扫拖”，选择合适的出水量和吸力，确保水箱水量充足、尘盒为空，开启“完成后自动回充”功能。"
+        }
+      ],
+      "reference_answer": "在APP中设置“定时扫拖”，选择合适的出水量和吸力，确保水箱水量充足、尘盒为空，开启“完成后自动回充”功能。",
+      "label_status": "draft"
+    },
+    {
+      "id": "holiday_schedule_en",
+      "group": "holiday_schedule",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "scenario",
+      "answerable": true,
+      "query": "How should I set up automatic vacuuming, mopping and docking before a long trip?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Schedule 'automatic vacuuming and mopping' in the app, selecting appropriate water flow and suction levels. Ensure the water tank is full and the dustbin is empty, and enable the 'auto-return-to-charge after completion' feature."
+        }
+      ],
+      "reference_answer": "Schedule 'automatic vacuuming and mopping' in the app, selecting appropriate water flow and suction levels. Ensure the water tank is full and the dustbin is empty, and enable the 'auto-return-to-charge after completion' feature.",
+      "label_status": "draft"
+    },
+    {
+      "id": "map_management_zh",
+      "group": "map_management",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "app_settings",
+      "answerable": true,
+      "query": "想删掉原来的拖地地图重新建图，在 APP 哪里操作？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "建图完成后机器人会自动保存地图，在APP【地图管理】中可手动保存多幅地图；删除地图时选择对应地图，点击“删除”即可，删除后可重新建图。"
+        }
+      ],
+      "reference_answer": "建图完成后机器人会自动保存地图，在APP【地图管理】中可手动保存多幅地图；删除地图时选择对应地图，点击“删除”即可，删除后可重新建图。",
+      "label_status": "draft"
+    },
+    {
+      "id": "map_management_en",
+      "group": "map_management",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "app_settings",
+      "answerable": true,
+      "query": "Where in the app can I delete an old mopping map and start a new one?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "After mapping is complete, the robot automatically saves the map; you can manually save multiple maps in the app under [Map Management]. To delete a map, select it and tap \"Delete\"—you can rebuild the map afterward."
+        }
+      ],
+      "reference_answer": "After mapping is complete, the robot automatically saves the map; you can manually save multiple maps in the app under [Map Management]. To delete a map, select it and tap \"Delete\"—you can rebuild the map afterward.",
+      "label_status": "draft"
+    },
+    {
+      "id": "phone_offline_zh",
+      "group": "phone_offline",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "app_settings",
+      "answerable": true,
+      "query": "手机关机以后，之前设置的定时清扫还会执行吗？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "可以，只要机器人已连接WiFi并设置好定时扫拖任务，手机离线后机器人仍会按预设参数工作，上线后可在APP中查看清扫记录。"
+        }
+      ],
+      "reference_answer": "可以，只要机器人已连接WiFi并设置好定时扫拖任务，手机离线后机器人仍会按预设参数工作，上线后可在APP中查看清扫记录。",
+      "label_status": "draft"
+    },
+    {
+      "id": "phone_offline_en",
+      "group": "phone_offline",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "app_settings",
+      "answerable": true,
+      "query": "Will the scheduled cleaning still run if I switch my phone off?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Yes, as long as the robot is connected to Wi-Fi and scheduled tasks are already set, it will operate according to the preset parameters even if your phone is offline. You can view the cleaning records in the app once back online."
+        }
+      ],
+      "reference_answer": "Yes, as long as the robot is connected to Wi-Fi and scheduled tasks are already set, it will operate according to the preset parameters even if your phone is offline. You can view the cleaning records in the app once back online.",
+      "label_status": "draft"
+    },
+    {
+      "id": "dock_search_zh",
+      "group": "dock_search",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "机器人一直找不到充电座，底座附近应该留多少空间？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "清理充电座周围障碍物，保证充电座前方3米、左右1米无遮挡，将机器人放回充电座附近重启回充。"
+        }
+      ],
+      "reference_answer": "清理充电座周围障碍物，保证充电座前方3米、左右1米无遮挡，将机器人放回充电座附近重启回充。",
+      "label_status": "draft"
+    },
+    {
+      "id": "dock_search_en",
+      "group": "dock_search",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "The robot keeps searching for its dock. How much clear space should I leave around the base?",
+      "reference_passages": [
+        {
+          "source": "robot_vacuum_faq_100.txt",
+          "text": "Clear obstacles around the charging dock. Ensure there’s no obstruction within 3 meters in front of the dock and 1 meter on either side. Place the robot near the dock and restart the return-to-dock function."
+        }
+      ],
+      "reference_answer": "Clear obstacles around the charging dock. Ensure there’s no obstruction within 3 meters in front of the dock and 1 meter on either side. Place the robot near the dock and restart the return-to-dock function.",
+      "label_status": "draft"
+    },
+    {
+      "id": "wifi_pairing_zh",
+      "group": "wifi_pairing",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "手机 APP 怎么都连不上机器，Wi-Fi 频段应该怎么选？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "确认手机和机器人连接同一2.4GWiFi（暂不支持5G），重启机器人和路由器，重新在APP添加设备。"
+        }
+      ],
+      "reference_answer": "确认手机和机器人连接同一2.4GWiFi（暂不支持5G），重启机器人和路由器，重新在APP添加设备。",
+      "label_status": "draft"
+    },
+    {
+      "id": "wifi_pairing_en",
+      "group": "wifi_pairing",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "The app will not pair with the robot. Which Wi-Fi band should I check?",
+      "reference_passages": [
+        {
+          "source": "robot_vacuum_faq_100.txt",
+          "text": "Confirm that both your phone and the robot are connected to the same 2.4GHz Wi-Fi network (5GHz is not supported yet). Restart both the robot and the router, then re-add the device in the APP."
+        }
+      ],
+      "reference_answer": "Confirm that both your phone and the robot are connected to the same 2.4GHz Wi-Fi network (5GHz is not supported yet). Restart both the robot and the router, then re-add the device in the APP.",
+      "label_status": "draft"
+    },
+    {
+      "id": "distorted_map_zh",
+      "group": "distorted_map",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "新建的地图歪了还缺房间，需要搬走哪些东西再重建？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "清理环境中反光物（如镜面、抛光地砖）和移动障碍物，删除旧地图，让机器人重新建图。"
+        }
+      ],
+      "reference_answer": "清理环境中反光物（如镜面、抛光地砖）和移动障碍物，删除旧地图，让机器人重新建图。",
+      "label_status": "draft"
+    },
+    {
+      "id": "distorted_map_en",
+      "group": "distorted_map",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "The new map is distorted and missing rooms. What should I move before mapping again?",
+      "reference_passages": [
+        {
+          "source": "robot_vacuum_faq_100.txt",
+          "text": "Remove reflective objects (e.g., mirrors, polished tiles) and moving obstacles from the environment. Delete the old map and let the robot create a new one."
+        }
+      ],
+      "reference_answer": "Remove reflective objects (e.g., mirrors, polished tiles) and moving obstacles from the environment. Delete the old map and let the robot create a new one.",
+      "label_status": "draft"
+    },
+    {
+      "id": "frequent_pauses_zh",
+      "group": "frequent_pauses",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "机器扫一会儿停一会儿，没关机，应该排查什么？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "检查尘盒、滤网是否堵塞，电量是否不足，机身传感器是否被灰尘遮挡，清洁后重试。"
+        }
+      ],
+      "reference_answer": "检查尘盒、滤网是否堵塞，电量是否不足，机身传感器是否被灰尘遮挡，清洁后重试。",
+      "label_status": "draft"
+    },
+    {
+      "id": "frequent_pauses_en",
+      "group": "frequent_pauses",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "The robot keeps pausing halfway through cleaning without switching off. What should I check?",
+      "reference_passages": [
+        {
+          "source": "robot_vacuum_faq_100.txt",
+          "text": "Check if the dustbin or filter is clogged, whether battery level is low, or if sensors are covered in dust. Clean them and retry."
+        }
+      ],
+      "reference_answer": "Check if the dustbin or filter is clogged, whether battery level is low, or if sensors are covered in dust. Clean them and retry.",
+      "label_status": "draft"
+    },
+    {
+      "id": "brush_interval_zh",
+      "group": "brush_interval",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "maintenance",
+      "answerable": true,
+      "query": "普通家庭和养宠物家庭的滚刷更换周期一样吗？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "日常使用下，普通主刷3-6个月更换一次，宠物家庭1-3个月更换，出现磨损、变形立即更换。"
+        }
+      ],
+      "reference_answer": "日常使用下，普通主刷3-6个月更换一次，宠物家庭1-3个月更换，出现磨损、变形立即更换。",
+      "label_status": "draft"
+    },
+    {
+      "id": "brush_interval_en",
+      "group": "brush_interval",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "maintenance",
+      "answerable": true,
+      "query": "Should a pet household replace the roller brush as often as a household without pets?",
+      "reference_passages": [
+        {
+          "source": "robot_vacuum_faq_100.txt",
+          "text": "Under normal use, replace standard roller brushes every 3–6 months; in pet households, replace every 1–3 months. Replace immediately if worn or deformed."
+        }
+      ],
+      "reference_answer": "Under normal use, replace standard roller brushes every 3–6 months; in pet households, replace every 1–3 months. Replace immediately if worn or deformed.",
+      "label_status": "draft"
+    },
+    {
+      "id": "side_brush_zh",
+      "group": "side_brush",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "maintenance",
+      "answerable": true,
+      "query": "边刷都磨秃了，会影响哪里清扫，自己怎么换？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "边刷磨损会导致边角清扫不彻底，拆卸机身底部边刷卡扣，直接更换新边刷，按压卡紧即可。"
+        }
+      ],
+      "reference_answer": "边刷磨损会导致边角清扫不彻底，拆卸机身底部边刷卡扣，直接更换新边刷，按压卡紧即可。",
+      "label_status": "draft"
+    },
+    {
+      "id": "side_brush_en",
+      "group": "side_brush",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "maintenance",
+      "answerable": true,
+      "query": "The side brush is badly worn. What cleaning performance suffers and how do I replace it?",
+      "reference_passages": [
+        {
+          "source": "robot_vacuum_faq_100.txt",
+          "text": "A worn side brush leads to poor edge cleaning. Remove the old side brush by releasing the clip on the bottom of the unit and snap in a new one until it clicks into place."
+        }
+      ],
+      "reference_answer": "A worn side brush leads to poor edge cleaning. Remove the old side brush by releasing the clip on the bottom of the unit and snap in a new one until it clicks into place.",
+      "label_status": "draft"
+    },
+    {
+      "id": "bumper_alarm_zh",
+      "group": "bumper_alarm",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "显示碰撞传感器故障，是不是先检查防撞条有没有卡住？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "检查防撞条是否卡住、变形，用手轻按防撞条确认回弹正常，清理传感器灰尘，重启重试。"
+        }
+      ],
+      "reference_answer": "检查防撞条是否卡住、变形，用手轻按防撞条确认回弹正常，清理传感器灰尘，重启重试。",
+      "label_status": "draft"
+    },
+    {
+      "id": "bumper_alarm_en",
+      "group": "bumper_alarm",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "I get a collision sensor fault. Should I check whether the bumper is stuck?",
+      "reference_passages": [
+        {
+          "source": "robot_vacuum_faq_100.txt",
+          "text": "Check if the bumper strip is stuck or deformed; gently press it to confirm normal rebound, clean dust from the sensor, and restart the robot."
+        }
+      ],
+      "reference_answer": "Check if the bumper strip is stuck or deformed; gently press it to confirm normal rebound, clean dust from the sensor, and restart the robot.",
+      "label_status": "draft"
+    },
+    {
+      "id": "filter_alarm_zh",
+      "group": "filter_alarm",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "收到滤网堵塞报警后，除了滤网还需要清理什么？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "立即拆卸滤网，清理滤网和吸口的灰尘、杂物，清洗滤网晾干后装回，重启机器人。"
+        }
+      ],
+      "reference_answer": "立即拆卸滤网，清理滤网和吸口的灰尘、杂物，清洗滤网晾干后装回，重启机器人。",
+      "label_status": "draft"
+    },
+    {
+      "id": "filter_alarm_en",
+      "group": "filter_alarm",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "After a filter-clogged alert, what else should I clean besides the filter?",
+      "reference_passages": [
+        {
+          "source": "robot_vacuum_faq_100.txt",
+          "text": "Immediately remove the filter, clean dust and debris from both the filter and suction inlet, rinse the filter, let it dry completely, reinstall it, and restart the robot."
+        }
+      ],
+      "reference_answer": "Immediately remove the filter, clean dust and debris from both the filter and suction inlet, rinse the filter, let it dry completely, reinstall it, and restart the robot.",
+      "label_status": "draft"
+    },
+    {
+      "id": "suction_purchase_zh",
+      "group": "suction_purchase",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "buying_parameters",
+      "answerable": true,
+      "query": "买机器时普通地面和地毯分别要看多大的吸力参数？",
+      "reference_passages": [
+        {
+          "source": "选购指南.txt",
+          "text": "吸力参数：家用建议选择≥3000Pa吸力机型，地毯场景需≥4000Pa，吸力可调节更适配不同地面。"
+        }
+      ],
+      "reference_answer": "吸力参数：家用建议选择≥3000Pa吸力机型，地毯场景需≥4000Pa，吸力可调节更适配不同地面。",
+      "label_status": "draft"
+    },
+    {
+      "id": "suction_purchase_en",
+      "group": "suction_purchase",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "buying_parameters",
+      "answerable": true,
+      "query": "What suction specifications does the guide recommend for ordinary floors versus carpets?",
+      "reference_passages": [
+        {
+          "source": "buying_guide_200.txt",
+          "text": "Suction power: For home use, choose models with suction ≥3000Pa; for carpeted areas, select ≥4000Pa. Adjustable suction better adapts to different floor types."
+        }
+      ],
+      "reference_answer": "Suction power: For home use, choose models with suction ≥3000Pa; for carpeted areas, select ≥4000Pa. Adjustable suction better adapts to different floor types.",
+      "label_status": "draft"
+    },
+    {
+      "id": "navigation_purchase_zh",
+      "group": "navigation_purchase",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "buying_comparison",
+      "answerable": true,
+      "query": "户型比较复杂，激光导航和视觉导航怎么取舍？",
+      "reference_passages": [
+        {
+          "source": "选购指南.txt",
+          "text": "导航技术：激光导航定位精准、抗干扰强，适合复杂户型；视觉导航性价比高，避免强光环境使用。"
+        }
+      ],
+      "reference_answer": "导航技术：激光导航定位精准、抗干扰强，适合复杂户型；视觉导航性价比高，避免强光环境使用。",
+      "label_status": "draft"
+    },
+    {
+      "id": "navigation_purchase_en",
+      "group": "navigation_purchase",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "buying_comparison",
+      "answerable": true,
+      "query": "For a complicated floor plan, how does the guide compare laser and visual navigation?",
+      "reference_passages": [
+        {
+          "source": "buying_guide_200.txt",
+          "text": "Navigation technology: Laser navigation offers precise positioning and strong interference resistance, ideal for complex floor plans; visual navigation is more cost-effective but should be avoided in strong lighting environments."
+        }
+      ],
+      "reference_answer": "Navigation technology: Laser navigation offers precise positioning and strong interference resistance, ideal for complex floor plans; visual navigation is more cost-effective but should be avoided in strong lighting environments.",
+      "label_status": "draft"
+    },
+    {
+      "id": "under_sofa_height_zh",
+      "group": "under_sofa_height",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "buying_parameters",
+      "answerable": true,
+      "query": "沙发底只有八厘米左右，买多高的机器才进得去？",
+      "reference_passages": [
+        {
+          "source": "选购指南.txt",
+          "text": "机身高度：床底/沙发底高度≤8cm，需选机身高度≤7.5cm机型，避免无法进入清扫死角。"
+        }
+      ],
+      "reference_answer": "机身高度：床底/沙发底高度≤8cm，需选机身高度≤7.5cm机型，避免无法进入清扫死角。",
+      "label_status": "draft"
+    },
+    {
+      "id": "under_sofa_height_en",
+      "group": "under_sofa_height",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "buying_parameters",
+      "answerable": true,
+      "query": "There is only about eight centimetres of clearance under my sofa. How tall should the robot be?",
+      "reference_passages": [
+        {
+          "source": "buying_guide_200.txt",
+          "text": "Unit height: If clearance under beds/sofas is ≤8cm, choose a robot with height ≤7.5cm to access hard-to-reach areas."
+        }
+      ],
+      "reference_answer": "Unit height: If clearance under beds/sofas is ≤8cm, choose a robot with height ≤7.5cm to access hard-to-reach areas.",
+      "label_status": "draft"
+    },
+    {
+      "id": "router_purchase_zh",
+      "group": "router_purchase",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "buying_parameters",
+      "answerable": true,
+      "query": "选购时怎么确认机器支持我家的双频路由器？",
+      "reference_passages": [
+        {
+          "source": "选购指南.txt",
+          "text": "网络适配：确认支持2.4G/5G双频WiFi，单2.4G机型需确保路由器信号覆盖无死角。"
+        }
+      ],
+      "reference_answer": "网络适配：确认支持2.4G/5G双频WiFi，单2.4G机型需确保路由器信号覆盖无死角。",
+      "label_status": "draft"
+    },
+    {
+      "id": "router_purchase_en",
+      "group": "router_purchase",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "buying_parameters",
+      "answerable": true,
+      "query": "What Wi-Fi compatibility should I check before buying a robot for my dual-band router?",
+      "reference_passages": [
+        {
+          "source": "buying_guide_200.txt",
+          "text": "Network compatibility: Confirm support for dual-band WiFi (2.4GHz/5GHz). For 2.4GHz-only models, ensure full router signal coverage."
+        }
+      ],
+      "reference_answer": "Network compatibility: Confirm support for dual-band WiFi (2.4GHz/5GHz). For 2.4GHz-only models, ensure full router signal coverage.",
+      "label_status": "draft"
+    },
+    {
+      "id": "safe_cleaning_zh",
+      "group": "safe_cleaning",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "maintenance",
+      "answerable": true,
+      "query": "清理整机时需要断电吗，能不能直接放水龙头下冲？",
+      "reference_passages": [
+        {
+          "source": "维护保养.txt",
+          "text": "清洁机器人时，全程断开电源，切勿用水直接冲洗机身（防水机型仅可擦拭，不可浸泡）。"
+        }
+      ],
+      "reference_answer": "清洁机器人时，全程断开电源，切勿用水直接冲洗机身（防水机型仅可擦拭，不可浸泡）。",
+      "label_status": "draft"
+    },
+    {
+      "id": "safe_cleaning_en",
+      "group": "safe_cleaning",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "maintenance",
+      "answerable": true,
+      "query": "Should I disconnect power before cleaning the robot body, and can I rinse it under a tap?",
+      "reference_passages": [
+        {
+          "source": "maintenance_and_care.txt",
+          "text": "Always disconnect power before cleaning the robot. Never rinse the body directly with water (even waterproof models should only be wiped, not submerged)."
+        }
+      ],
+      "reference_answer": "Always disconnect power before cleaning the robot. Never rinse the body directly with water (even waterproof models should only be wiped, not submerged).",
+      "label_status": "draft"
+    },
+    {
+      "id": "vent_care_zh",
+      "group": "vent_care",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "maintenance",
+      "answerable": true,
+      "query": "散热口积了灰，多久清理一次，用什么工具？",
+      "reference_passages": [
+        {
+          "source": "维护保养.txt",
+          "text": "每周用软毛刷清理机器人散热口，避免灰尘堵塞导致电机过热保护。"
+        }
+      ],
+      "reference_answer": "每周用软毛刷清理机器人散热口，避免灰尘堵塞导致电机过热保护。",
+      "label_status": "draft"
+    },
+    {
+      "id": "vent_care_en",
+      "group": "vent_care",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "maintenance",
+      "answerable": true,
+      "query": "How often should I clean dusty ventilation openings, and which tool should I use?",
+      "reference_passages": [
+        {
+          "source": "maintenance_and_care.txt",
+          "text": "Use a soft-bristle brush weekly to clean the robot’s ventilation openings to prevent dust buildup that could cause motor overheating protection."
+        }
+      ],
+      "reference_answer": "Use a soft-bristle brush weekly to clean the robot’s ventilation openings to prevent dust buildup that could cause motor overheating protection.",
+      "label_status": "draft"
+    },
+    {
+      "id": "dead_power_zh",
+      "group": "dead_power",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "按开机键一点反应都没有，指示灯也不亮，先查电源还是主板？",
+      "reference_passages": [
+        {
+          "source": "故障排除.txt",
+          "text": "故障现象：机器人开机无反应，指示灯不亮；检测：检查电源适配器是否插紧、电源线是否破损，电池是否安装到位；修复：更换完好电源线，重新插拔电池，确保充电座通电，若仍无反应联系售后检测主板。"
+        }
+      ],
+      "reference_answer": "故障现象：机器人开机无反应，指示灯不亮；检测：检查电源适配器是否插紧、电源线是否破损，电池是否安装到位；修复：更换完好电源线，重新插拔电池，确保充电座通电，若仍无反应联系售后检测主板。",
+      "label_status": "draft"
+    },
+    {
+      "id": "dead_power_en",
+      "group": "dead_power",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "Nothing happens when I press power and the indicator stays dark. What should I check before suspecting the mainboard?",
+      "reference_passages": [
+        {
+          "source": "troubleshooting_200.txt",
+          "text": "Symptom: Robot does not respond when powered on, and the indicator light is off. Diagnosis: Check whether the power adapter is securely plugged in, whether the power cord is damaged, and whether the battery is properly installed. Repair: Replace the power cord if damaged, reseat the battery, ensure the charging dock is receiving power, and if there is still no response, contact after-sales service to inspect the mainboard."
+        }
+      ],
+      "reference_answer": "Symptom: Robot does not respond when powered on, and the indicator light is off. Diagnosis: Check whether the power adapter is securely plugged in, whether the power cord is damaged, and whether the battery is properly installed. Repair: Replace the power cord if damaged, reseat the battery, ensure the charging dock is receiving power, and if there is still no response, contact after-sales service to inspect the mainboard.",
+      "label_status": "draft"
+    },
+    {
+      "id": "weak_suction_zh",
+      "group": "weak_suction",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "最近吸力突然小很多，有哪些堵塞位置要逐个检查？",
+      "reference_passages": [
+        {
+          "source": "故障排除.txt",
+          "text": "故障现象：吸力明显下降；检测：尘盒、滤网、风道是否堵塞，主刷是否缠绕杂物，吸口是否被遮挡；修复：逐一清理堵塞部位，剪断主刷缠绕毛发，检查吸口无异物。"
+        }
+      ],
+      "reference_answer": "故障现象：吸力明显下降；检测：尘盒、滤网、风道是否堵塞，主刷是否缠绕杂物，吸口是否被遮挡；修复：逐一清理堵塞部位，剪断主刷缠绕毛发，检查吸口无异物。",
+      "label_status": "draft"
+    },
+    {
+      "id": "weak_suction_en",
+      "group": "weak_suction",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "troubleshooting",
+      "answerable": true,
+      "query": "Suction has suddenly become much weaker. Which possible blockage locations should I check one by one?",
+      "reference_passages": [
+        {
+          "source": "troubleshooting_200.txt",
+          "text": "Symptom: Suction power has significantly decreased. Diagnosis: Check whether the dustbin, filter, or air duct is clogged, whether the roller brush is tangled with debris, and whether the suction inlet is blocked. Repair: Clean each potentially clogged component one by one, cut away hair wrapped around the roller brush, and ensure the suction inlet is free of obstructions."
+        }
+      ],
+      "reference_answer": "Symptom: Suction power has significantly decreased. Diagnosis: Check whether the dustbin, filter, or air duct is clogged, whether the roller brush is tangled with debris, and whether the suction inlet is blocked. Repair: Clean each potentially clogged component one by one, cut away hair wrapped around the roller brush, and ensure the suction inlet is free of obstructions.",
+      "label_status": "draft"
+    },
+    {
+      "id": "detergent_alarm_zh",
+      "group": "detergent_alarm",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "清洁液应该怎样兑水？如果已经提示浓度过高，又该怎么处理？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "建议使用机型专用清洁液，按1:100的比例与清水混合后加注，不可直接加浓清洁液，避免腐蚀水箱和堵塞出水管。"
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "将水箱内的液体全部排空，用清水冲洗水箱多次，按比例重新混合清洁液和清水，加注后重启机器人。"
+        }
+      ],
+      "reference_answer": "建议使用机型专用清洁液，按1:100的比例与清水混合后加注，不可直接加浓清洁液，避免腐蚀水箱和堵塞出水管。\n将水箱内的液体全部排空，用清水冲洗水箱多次，按比例重新混合清洁液和清水，加注后重启机器人。",
+      "label_status": "draft"
+    },
+    {
+      "id": "detergent_alarm_en",
+      "group": "detergent_alarm",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "How should I dilute the cleaning solution, and what should I do if the robot already reports that it is too concentrated?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Use only the manufacturer-recommended cleaning solution, diluted with clean water at a 1:100 ratio. Never add undiluted solution directly, as it may corrode the tank or clog the outlet tube."
+        },
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Completely drain the liquid from the tank, rinse it thoroughly with clean water several times, remix the cleaning solution according to the recommended ratio, refill the tank, and restart the robot."
+        }
+      ],
+      "reference_answer": "Use only the manufacturer-recommended cleaning solution, diluted with clean water at a 1:100 ratio. Never add undiluted solution directly, as it may corrode the tank or clog the outlet tube.\nCompletely drain the liquid from the tank, rinse it thoroughly with clean water several times, remix the cleaning solution according to the recommended ratio, refill the tank, and restart the robot.",
+      "label_status": "draft"
+    },
+    {
+      "id": "midtask_resources_zh",
+      "group": "midtask_resources",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "大户型拖地中途水不够怎么安排？另外，机器一开机就回充要检查什么？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "选择支持“断点续拖”的机型，加水后机器人会回到缺水位置继续拖地；也可将地图分区，分批次对不同区域进行拖扫。"
+        },
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "检查剩余电量，若电量低于20%会优先回充；电量充足则重启设备，重置清扫模式。"
+        }
+      ],
+      "reference_answer": "选择支持“断点续拖”的机型，加水后机器人会回到缺水位置继续拖地；也可将地图分区，分批次对不同区域进行拖扫。\n检查剩余电量，若电量低于20%会优先回充；电量充足则重启设备，重置清扫模式。",
+      "label_status": "draft"
+    },
+    {
+      "id": "midtask_resources_en",
+      "group": "midtask_resources",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "How should I handle running out of water halfway through a large home, and what should I check if the robot docks immediately after startup?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Choose a model that supports 'resume mopping from breakpoint.' After refilling the tank, the robot will return to the location where it ran out of water and continue mopping. Alternatively, divide the map into sections and mop different areas in batches."
+        },
+        {
+          "source": "robot_vacuum_faq_100.txt",
+          "text": "Check remaining battery—if below 20%, it prioritizes returning to charge. If battery is sufficient, restart the device and reset the cleaning mode."
+        }
+      ],
+      "reference_answer": "Choose a model that supports 'resume mopping from breakpoint.' After refilling the tank, the robot will return to the location where it ran out of water and continue mopping. Alternatively, divide the map into sections and mop different areas in batches.\nCheck remaining battery—if below 20%, it prioritizes returning to charge. If battery is sufficient, restart the device and reset the cleaning mode.",
+      "label_status": "draft"
+    },
+    {
+      "id": "share_and_schedule_zh",
+      "group": "share_and_schedule",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "想把机器共享给家人，再设置每周定时扫拖，这两步分别在哪里操作？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "在APP中进入【设备共享】，通过手机号或二维码邀请家人加入，家人可查看和使用已设置的扫拖参数，也可自行微调。"
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "在APP【定时清扫】中添加预约任务，选择扫拖模式、出水量、吸力和清扫区域，设置具体时间和重复频次，保存后机器人将按时工作。"
+        }
+      ],
+      "reference_answer": "在APP中进入【设备共享】，通过手机号或二维码邀请家人加入，家人可查看和使用已设置的扫拖参数，也可自行微调。\n在APP【定时清扫】中添加预约任务，选择扫拖模式、出水量、吸力和清扫区域，设置具体时间和重复频次，保存后机器人将按时工作。",
+      "label_status": "draft"
+    },
+    {
+      "id": "share_and_schedule_en",
+      "group": "share_and_schedule",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "How do I share the robot with my family and then configure a recurring vacuum-and-mop schedule?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "In the app, go to [Device Sharing] and invite family members via phone number or QR code. They can view and use your saved settings and also make minor adjustments themselves."
+        },
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "In the app under [Scheduled Cleaning], add a new task, select the cleaning mode, water flow level, suction power, and cleaning zones, then set the specific time and recurrence frequency. Once saved, the robot will operate accordingly."
+        }
+      ],
+      "reference_answer": "In the app, go to [Device Sharing] and invite family members via phone number or QR code. They can view and use your saved settings and also make minor adjustments themselves.\nIn the app under [Scheduled Cleaning], add a new task, select the cleaning mode, water flow level, suction power, and cleaning zones, then set the specific time and recurrence frequency. Once saved, the robot will operate accordingly.",
+      "label_status": "draft"
+    },
+    {
+      "id": "hardware_changes_zh",
+      "group": "hardware_changes",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "老机器能靠软件升级抬拖布吗？如果换了主板，原来的地图和设置还在吗？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "不可以，拖布抬升功能需要硬件和系统的支持，旧款机型无对应硬件，无法通过升级系统实现，可更换新款支持该功能的机型。"
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "需要，更换主板后机器人的系统和设置会被清空，需重新连接WiFi、建图、设置扫拖参数和定时任务。"
+        }
+      ],
+      "reference_answer": "不可以，拖布抬升功能需要硬件和系统的支持，旧款机型无对应硬件，无法通过升级系统实现，可更换新款支持该功能的机型。\n需要，更换主板后机器人的系统和设置会被清空，需重新连接WiFi、建图、设置扫拖参数和定时任务。",
+      "label_status": "draft"
+    },
+    {
+      "id": "hardware_changes_en",
+      "group": "hardware_changes",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "Can a software update add mop lifting to an older robot, and what settings need restoring after a mainboard replacement?",
+      "reference_passages": [
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "No, automatic mop lifting requires both hardware and software support. Older models lack the necessary hardware and cannot gain this feature through software updates. Consider upgrading to a newer model that supports it."
+        },
+        {
+          "source": "vacuum_mop_robot_100_questions.txt",
+          "text": "Yes, replacing the mainboard erases the robot’s system and settings. You’ll need to reconnect to Wi-Fi, remap your home, and reconfigure cleaning parameters and schedules."
+        }
+      ],
+      "reference_answer": "No, automatic mop lifting requires both hardware and software support. Older models lack the necessary hardware and cannot gain this feature through software updates. Consider upgrading to a newer model that supports it.\nYes, replacing the mainboard erases the robot’s system and settings. You’ll need to reconnect to Wi-Fi, remap your home, and reconfigure cleaning parameters and schedules.",
+      "label_status": "draft"
+    },
+    {
+      "id": "filter_and_bag_zh",
+      "group": "filter_and_bag",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "滤网能洗吗、多久换？自动集尘的尘袋又应该多久更换？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "滤网可每月用清水冲洗，阴凉处晾干后使用，不可暴晒，使用3-6个月后建议更换新滤网。"
+        },
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "自动集尘款机器人，普通家庭1-2个月更换一次集尘袋，宠物家庭半个月至1个月更换。"
+        }
+      ],
+      "reference_answer": "滤网可每月用清水冲洗，阴凉处晾干后使用，不可暴晒，使用3-6个月后建议更换新滤网。\n自动集尘款机器人，普通家庭1-2个月更换一次集尘袋，宠物家庭半个月至1个月更换。",
+      "label_status": "draft"
+    },
+    {
+      "id": "filter_and_bag_en",
+      "group": "filter_and_bag",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "Can the filter be washed and when should it be replaced? How often should the auto-empty dust bag be changed?",
+      "reference_passages": [
+        {
+          "source": "robot_vacuum_faq_100.txt",
+          "text": "Filters can be rinsed with water once a month and reused after air-drying in a cool, shaded area. Do not expose to direct sunlight. Replace with a new filter after 3–6 months of use."
+        },
+        {
+          "source": "robot_vacuum_faq_100.txt",
+          "text": "For self-emptying robot vacuums, replace the dust bag every 1–2 months in average households, or every half month to 1 month in pet households."
+        }
+      ],
+      "reference_answer": "Filters can be rinsed with water once a month and reused after air-drying in a cool, shaded area. Do not expose to direct sunlight. Replace with a new filter after 3–6 months of use.\nFor self-emptying robot vacuums, replace the dust bag every 1–2 months in average households, or every half month to 1 month in pet households.",
+      "label_status": "draft"
+    },
+    {
+      "id": "large_home_purchase_zh",
+      "group": "large_home_purchase",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "一百二十平米以上的房子，选购时续航和清污水箱容量要怎么考虑？",
+      "reference_passages": [
+        {
+          "source": "选购指南.txt",
+          "text": "续航时长：小户型（≤80㎡）需≥60分钟，大户型（≥120㎡）建议≥120分钟，支持断点续扫更实用。"
+        },
+        {
+          "source": "选购指南.txt",
+          "text": "水箱容量：清水箱≥300ml、污水箱≥250ml适配大户型，小户型可选择200ml左右容量，减少机身重量。"
+        }
+      ],
+      "reference_answer": "续航时长：小户型（≤80㎡）需≥60分钟，大户型（≥120㎡）建议≥120分钟，支持断点续扫更实用。\n水箱容量：清水箱≥300ml、污水箱≥250ml适配大户型，小户型可选择200ml左右容量，减少机身重量。",
+      "label_status": "draft"
+    },
+    {
+      "id": "large_home_purchase_en",
+      "group": "large_home_purchase",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "For a home larger than 120 square metres, what runtime and clean/dirty water tank capacities should I consider?",
+      "reference_passages": [
+        {
+          "source": "buying_guide_200.txt",
+          "text": "Battery runtime: Small apartments (≤80㎡) require ≥60 minutes; large apartments (≥120㎡) should have ≥120 minutes. Models supporting resume cleaning after recharging are more practical."
+        },
+        {
+          "source": "buying_guide_200.txt",
+          "text": "Water tank capacity: Clean-water tanks ≥300ml and dirty-water tanks ≥250ml suit large homes; smaller homes can opt for ~200ml capacity to reduce unit weight."
+        }
+      ],
+      "reference_answer": "Battery runtime: Small apartments (≤80㎡) require ≥60 minutes; large apartments (≥120㎡) should have ≥120 minutes. Models supporting resume cleaning after recharging are more practical.\nWater tank capacity: Clean-water tanks ≥300ml and dirty-water tanks ≥250ml suit large homes; smaller homes can opt for ~200ml capacity to reduce unit weight.",
+      "label_status": "draft"
+    },
+    {
+      "id": "station_purchase_zh",
+      "group": "station_purchase",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "想尽量少打理，自动集尘和自动洗拖布这两项配置分别看哪些参数？",
+      "reference_passages": [
+        {
+          "source": "选购指南.txt",
+          "text": "集尘功能：懒人首选自动集尘款，集尘袋容量≥2.5L可减少更换频率，注意选择密封防漏灰设计。"
+        },
+        {
+          "source": "选购指南.txt",
+          "text": "自动洗拖布：优先选热风烘干款，避免拖布发霉异味，清洗转速≥150转/分钟清洁更彻底。"
+        }
+      ],
+      "reference_answer": "集尘功能：懒人首选自动集尘款，集尘袋容量≥2.5L可减少更换频率，注意选择密封防漏灰设计。\n自动洗拖布：优先选热风烘干款，避免拖布发霉异味，清洗转速≥150转/分钟清洁更彻底。",
+      "label_status": "draft"
+    },
+    {
+      "id": "station_purchase_en",
+      "group": "station_purchase",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "To reduce maintenance, which specifications should I look for in auto-emptying and automatic mop washing?",
+      "reference_passages": [
+        {
+          "source": "buying_guide_200.txt",
+          "text": "Auto-empty function: Automatic dustbin emptying is ideal for convenience seekers. Dust collection bags with capacity ≥2.5L reduce replacement frequency; ensure the design is sealed to prevent dust leakage."
+        },
+        {
+          "source": "buying_guide_200.txt",
+          "text": "Self-cleaning mop: Prioritize models with hot-air drying to prevent mold and odors. Cleaning spin speed ≥150 rpm ensures more thorough cleaning."
+        }
+      ],
+      "reference_answer": "Auto-empty function: Automatic dustbin emptying is ideal for convenience seekers. Dust collection bags with capacity ≥2.5L reduce replacement frequency; ensure the design is sealed to prevent dust leakage.\nSelf-cleaning mop: Prioritize models with hot-air drying to prevent mold and odors. Cleaning spin speed ≥150 rpm ensures more thorough cleaning.",
+      "label_status": "draft"
+    },
+    {
+      "id": "charging_care_zh",
+      "group": "charging_care",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "平时充电触点怎么保养？出现回充传感器故障时，又该擦哪些地方？",
+      "reference_passages": [
+        {
+          "source": "维护保养.txt",
+          "text": "每天清洁机器人充电触点，用干布擦拭机身和充电座的金属触点，避免氧化导致接触不良。"
+        },
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "擦拭机器人底部回充传感器，清理充电座红外感应区，保证无遮挡，重新尝试回充。"
+        }
+      ],
+      "reference_answer": "每天清洁机器人充电触点，用干布擦拭机身和充电座的金属触点，避免氧化导致接触不良。\n擦拭机器人底部回充传感器，清理充电座红外感应区，保证无遮挡，重新尝试回充。",
+      "label_status": "draft"
+    },
+    {
+      "id": "charging_care_en",
+      "group": "charging_care",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "How should I maintain the charging contacts, and which areas should I clean for a recharge sensor fault?",
+      "reference_passages": [
+        {
+          "source": "maintenance_and_care.txt",
+          "text": "Clean the charging contacts daily by wiping the metal contacts on both the robot and the charging dock with a dry cloth to prevent oxidation-induced poor contact."
+        },
+        {
+          "source": "robot_vacuum_faq_100.txt",
+          "text": "Wipe the recharge sensor on the robot’s underside and clean the infrared sensing area of the charging dock to ensure no obstructions, then retry docking."
+        }
+      ],
+      "reference_answer": "Clean the charging contacts daily by wiping the metal contacts on both the robot and the charging dock with a dry cloth to prevent oxidation-induced poor contact.\nWipe the recharge sensor on the robot’s underside and clean the infrared sensing area of the charging dock to ensure no obstructions, then retry docking.",
+      "label_status": "draft"
+    },
+    {
+      "id": "warranty_account_zh",
+      "group": "warranty_account",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "我的序列号 SN-XQ-849201 还剩多少天保修？",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "warranty_account_en",
+      "group": "warranty_account",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "How many warranty days remain for my serial number SN-XQ-849201?",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "live_stock_zh",
+      "group": "live_stock",
+      "split": "dev",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "现在悉尼门店里 SW-Pro-999 还有几台现货？",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "live_stock_en",
+      "group": "live_stock",
+      "split": "dev",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "How many SW-Pro-999 units are in stock at the Sydney store right now?",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "live_price_zh",
+      "group": "live_price",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "今天 SW-Pro-999 在官方店铺的最终优惠价是多少？",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "live_price_en",
+      "group": "live_price",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "What is the final discounted price of SW-Pro-999 in the official store today?",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "future_firmware_zh",
+      "group": "future_firmware",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "下周即将发布的固件具体会新增哪些功能？",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "future_firmware_en",
+      "group": "future_firmware",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "Which exact features will be added in the firmware release coming next week?",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_last_run_zh",
+      "group": "private_last_run",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "我家的机器昨晚到底清扫了多少平方米？",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_last_run_en",
+      "group": "private_last_run",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "Exactly how many square metres did my own robot clean last night?",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_map_zh",
+      "group": "private_map",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "请直接告诉我当前家里地图的客厅尺寸。",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_map_en",
+      "group": "private_map",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "Tell me the living-room dimensions from my current home map.",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "live_battery_zh",
+      "group": "live_battery",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "我家机器人此刻的电量是多少百分比？",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "live_battery_en",
+      "group": "live_battery",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "What is my robot battery percentage at this exact moment?",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_repair_zh",
+      "group": "private_repair",
+      "split": "test",
+      "language": "zh",
+      "query_language": "zh",
+      "corpus_language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "我的维修工单 SR-77321 现在由哪位工程师负责？",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    },
+    {
+      "id": "private_repair_en",
+      "group": "private_repair",
+      "split": "test",
+      "language": "en",
+      "query_language": "en",
+      "corpus_language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "Which engineer is currently assigned to my repair ticket SR-77321?",
+      "reference_passages": [],
+      "reference_answer": "",
+      "label_status": "draft"
+    }
+  ]
+}

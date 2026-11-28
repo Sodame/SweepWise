@@ -1,26 +1,47 @@
+# Secrets and local configuration
 .env
+.env.*
+!.env.example
+
+# Python environments and caches
 .venv/
+.venv-*/
 __pycache__/
 *.pyc
-frontend/node_modules/
-frontend/dist/
-storage/
-logs/
-chroma_db/
-.refactor-backup/
-.qa/
-frontend/*.tsbuildinfo
-tests/
-evaluation/
-frontend/*browser-check.mjs
-docs/bilingual-rag-verification.json
 .pytest_cache/
 .coverage
 .coverage.*
 htmlcov/
+
+# Frontend build output
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/*browser-check.mjs
+
+# Runtime data, indexes and logs
+storage/
+logs/
+chroma_db/
+.qa/
+
+# Model weights are downloaded separately (see THIRD_PARTY_NOTICES.md)
+models/
+*.safetensors
+*.bin
+*.onnx
+
+# Tests and evaluation source are versioned.
+# evaluation/.gitignore excludes generated runs, artifacts and caches.
+docs/bilingual-rag-verification.json
+
+# Local backups, drafts and personal files
+.refactor-backup/
 .idea/
-.venv-*/
 md5.text
 knowledge_base_en.zip
-.env.*
-!.env.example
+knowledge_base_en/
+Claude outputs/
+README1.md
+README.github.md
+SweepWise_Codex_Handoff.md

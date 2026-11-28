@@ -12,7 +12,7 @@ Copy-Item .env.example .env
 
 在 `.env` 中填写 `DASHSCOPE_API_KEY`。模型配置默认延续原项目的通义千问与 DashScope Embedding，支持 `CHAT_MODEL_NAME`、`EMBEDDING_MODEL_NAME` 覆盖。已有向量库的 embedding 模型/维度必须保持一致；需要切换时请使用新的 collection 和持久化目录重新建库，不能混用不同维度的索引。
 
-`RERANKER_MODEL_PATH` 默认指向相邻的 `RAGNotebook-master/bge-reranker-v2-m3`，直接复用本地模型权重。迁移到其他机器时需要调整路径。`RERANKER_DEVICE=cpu` 可改为 `cuda`，前提是已有对应 CUDA/PyTorch 环境。
+`RERANKER_MODEL_PATH` 没有默认值，需指向本地 `bge-reranker-v2-m3` 模型目录（相对路径以仓库根目录为准）；未配置时检索回退到混合排序并提示警告。`RERANKER_DEVICE=cpu` 可改为 `cuda`，前提是已有对应 CUDA/PyTorch 环境。
 
 开发模式开两个终端：
 
@@ -100,7 +100,7 @@ npm run build
 
 ```powershell
 # 终端一（根目录）
-.\.venv\Scripts\python.exe -m uvicorn tests.browser_server:app --port 8017
+.\.venv\Scripts\python.exe -m uvicorn scripts.dev_browser_server:app --port 8017
 # 终端二
 cd frontend
 npm install --no-save --package-lock=false @playwright/test

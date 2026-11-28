@@ -1,0 +1,6 @@
+# Separate environment; do not install into the app or Ragas environment.
+# requirements-deepeval.lock.txt records the tested complete dependency set.
+deepeval==4.3.1
+openai==3.37.0
+python-dotenv==1.2.4
+pytest==9.1.1
