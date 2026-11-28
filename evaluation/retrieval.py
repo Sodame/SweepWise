@@ -202,7 +202,6 @@ class RetrievalRunner:
         self.reranker = reranker
 
     def execute(self, query):
-        from rag.hybrid_retriever import tokenize
         from unittest.mock import patch
         results, dense_docs, dense_ms, dense_error = {}, [], 0.0, None
         if any(mode != 'bm25' for mode in self.modes):
@@ -216,12 +215,7 @@ class RetrievalRunner:
                 results['dense'] = (dense_docs, dense_ms, dense_error)
         if 'bm25' in self.modes:
             start = time.perf_counter()
-            documents, bm25 = self.hybrid._snapshot()
-            tokens = tokenize(query)
-            scores = bm25.get_scores(tokens)
-            matches = [i for i, doc in enumerate(documents) if set(tokens).intersection(tokenize(doc.page_content))]
-            matches.sort(key=lambda i: float(scores[i]), reverse=True)
-            results['bm25'] = ([documents[i] for i in matches[:self.candidate_k]], (time.perf_counter() - start) * 1000, None)
+            results['bm25'] = (self.hybrid.sparse_search(query), (time.perf_counter() - start) * 1000, None)
         if 'hybrid' in self.modes or 'rerank' in self.modes:
             start = time.perf_counter()
             hybrid_docs, hybrid_error = [], dense_error

@@ -16,5 +16,5 @@ representative held-out business benchmark. Do not report its scores as
 production accuracy. Prepared reference-match qrels remain **draft** until a
 person reviews passage relevance, including equivalent evidence elsewhere.
 
-Use the workflow in [the Ragas guide](../../RAGAS.md). Existing `evaluation/cases.json`
+Use the workflow in [the Ragas guide](../../RAGAS.md). The archived `evaluation/archive/cases.json`
 and historical starter-v1 artifacts are preserved as the old cross-language dataset.

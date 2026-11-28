@@ -77,7 +77,7 @@ def create_app(db_path=None, engine_factory=None, records_path=None, knowledge_m
         await asyncio.to_thread(store.initialize)
         yield
 
-    app = FastAPI(title='智扫通 Agent API', lifespan=lifespan)
+    app = FastAPI(title='SweepWise Agent API', lifespan=lifespan)
     app.state.store = store
     app.state.engine_factory = engine_factory
     origins = [x.strip() for x in os.getenv('FRONTEND_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173').split(',') if x.strip()]

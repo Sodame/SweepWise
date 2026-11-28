@@ -39,6 +39,7 @@ class HybridRetriever:
         self._lock = threading.Lock()
         self._refreshed = 0
         self._documents = []
+        self._token_sets = []
         self._bm25 = None
 
     def invalidate(self):
@@ -52,19 +53,30 @@ class HybridRetriever:
                 texts = corpus.get('documents') or []
                 metadata = corpus.get('metadatas') or [{}] * len(texts)
                 self._documents = [Document(page_content=text, metadata=meta or {}) for text, meta in zip(texts, metadata) if text and text.strip()]
-                self._bm25 = BM25Okapi([tokenize(doc.page_content) for doc in self._documents]) if self._documents else None
+                tokenized = [tokenize(doc.page_content) for doc in self._documents]
+                # Tokenize once per refresh; queries reuse these for BM25 and term matching.
+                self._token_sets = [set(tokens) for tokens in tokenized]
+                self._bm25 = BM25Okapi(tokenized) if self._documents else None
                 self._refreshed = time.monotonic()
-            return self._documents, self._bm25
+            return self._documents, self._token_sets, self._bm25
+
+    def sparse_search(self, query):
+        """BM25 ranking restricted to documents sharing at least one query token."""
+        documents, token_sets, bm25 = self._snapshot()
+        if not documents:
+            return []
+        tokens = tokenize(query)
+        query_tokens = set(tokens)
+        scores = bm25.get_scores(tokens)
+        matches = [i for i, doc_tokens in enumerate(token_sets) if not query_tokens.isdisjoint(doc_tokens)]
+        matches.sort(key=lambda i: float(scores[i]), reverse=True)
+        return [documents[i] for i in matches[:self.candidate_k]]
 
     def invoke(self, query):
-        documents, bm25 = self._snapshot()
+        documents, _, _ = self._snapshot()
         if not documents:
             return []
         dense = self.store.similarity_search(query, k=self.candidate_k)
-        tokens = tokenize(query)
-        scores = bm25.get_scores(tokens)
-        matches = [i for i, doc in enumerate(documents) if set(tokens).intersection(tokenize(doc.page_content))]
-        matches.sort(key=lambda i: float(scores[i]), reverse=True)
-        sparse = [documents[i] for i in matches[:self.candidate_k]]
+        sparse = self.sparse_search(query)
         weights = (0.7, 0.3) if len(query) > 50 else (0.3, 0.7) if len(query) < 20 else (0.5, 0.5)
         return fuse_results(dense, sparse, weights, self.candidate_k)

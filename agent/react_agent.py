@@ -58,8 +58,3 @@ class ReactAgent:
             yield {'type': 'warning', 'message': translate(warning, context['language'])}
         if context['sources']:
             yield {'type': 'sources', 'sources': context['sources']}
-
-    def execute_stream(self, query):
-        for event in self.stream([{'role': 'user', 'content': query}], {'id': 'legacy', 'username': '访客'}):
-            if event['type'] == 'token':
-                yield event['content']
