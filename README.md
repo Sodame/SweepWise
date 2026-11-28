@@ -12,6 +12,7 @@ SweepWise brings product knowledge, live weather, and account-linked usage recor
 - [🏗️ Architecture](#architecture)
   - [Agent execution](#agent-execution)
   - [Retrieval pipeline](#retrieval-pipeline)
+- [📊 Evaluation](#evaluation)
 - [🚀 Getting started](#getting-started)
   - [Prerequisites](#prerequisites)
   - [1. Clone and install](#1-clone-and-install)
@@ -24,9 +25,12 @@ SweepWise brings product knowledge, live weather, and account-linked usage recor
 - [💬 Using SweepWise](#using-sweepwise)
   - [Knowledge management](#knowledge-management)
   - [Usage reports](#usage-reports)
+- [🧪 Testing](#testing)
 - [⚙️ Configuration reference](#configuration-reference)
 - [📁 Repository layout](#repository-layout)
 - [🛠️ Troubleshooting](#troubleshooting)
+- [⚠️ Known limitations](#known-limitations)
+- [🙏 Acknowledgements](#acknowledgements)
 
 <a id="features"></a>
 
@@ -37,7 +41,7 @@ SweepWise brings product knowledge, live weather, and account-linked usage recor
 - **Traceable answers:** Retrieved passages include document names, text previews, available page metadata, and reranking scores.
 - **Bilingual knowledge routing:** English and Chinese have independent source folders, Chroma collections, and BM25 corpora.
 - **Contextual recommendations:** WeatherAPI supplies location search and current weather to support location-aware maintenance advice.
-- **Monthly reports:** Report tools read the records assigned to the authenticated account and resolve relative dates against the server's current date.
+- **Monthly reports:** Report tools read the (simulated) records assigned to the authenticated account and resolve relative dates against the server's current date.
 - **Knowledge management:** Administrators can upload, edit, and delete documents in the browser; other signed-in users have read-only access.
 - **Persistent conversations:** Account authentication, conversation ownership checks, Markdown answers, source references, and tool status events are built into the chat interface.
 
@@ -54,7 +58,7 @@ flowchart TD
     AG --> WEATHER[Weather and location tools]
     WEATHER --> WA[WeatherAPI]
     AG --> REPORT[Account-linked usage report tools]
-    REPORT --> CSV[Usage records]
+    REPORT --> CSV[Simulated usage records]
     AG --> ROUTE[Select English or Chinese corpus]
     ROUTE --> DENSE[Chroma dense retrieval]
     ROUTE --> SPARSE[BM25 retrieval]
@@ -67,6 +71,8 @@ flowchart TD
     EVENTS --> API
     API -->|SSE| UI
 ```
+
+<a id="agent-execution"></a>
 
 ### Agent execution
 
@@ -86,6 +92,8 @@ Tool outcomes distinguish successful execution, requests for clarification, and 
 | `fetch_external_data` | Read the account's assigned records for the requested month. |
 | `fill_context_for_report` | Trigger the report-specific prompt for the following model call. |
 
+<a id="retrieval-pipeline"></a>
+
 ### Retrieval pipeline
 
 1. **Parse and split:** Load UTF-8 TXT files and text-extractable PDFs, then split them with `RecursiveCharacterTextSplitter`.
@@ -95,7 +103,7 @@ Tool outcomes distinguish successful execution, requests for clarification, and 
 5. **Rerank locally:** Score query-passage pairs with `bge-reranker-v2-m3` and return the top 3 passages by default.
 6. **Generate with references:** Pass the retrieved context to the agent and expose source metadata in the chat UI.
 
-English lexical retrieval uses lowercase alphanumeric tokens. Chinese retrieval also includes individual characters and adjacent character pairs. Short queries favor BM25; longer queries favor dense retrieval. These are implementation heuristics, not measured quality guarantees.
+English lexical retrieval uses lowercase alphanumeric tokens. Chinese retrieval also includes individual characters and adjacent character pairs. Short queries favor BM25; longer queries favor dense retrieval. The pipeline as a whole is measured in [Evaluation](#evaluation); these individual heuristics have not been tuned or ablated separately.
 
 Current defaults in [config/chroma.yml](config/chroma.yml):
 
@@ -108,9 +116,26 @@ Current defaults in [config/chroma.yml](config/chroma.yml):
 
 There is no automatic fallback to the other language's corpus. If BGE cannot load or inference fails, retrieval falls back to the fused hybrid ranking and returns a warning.
 
+<a id="evaluation"></a>
+
+## 📊 Evaluation
+
+Retrieval was evaluated on a 100-case bilingual dataset (50 Chinese, 50 English; 80 answerable, 20 unanswerable controls). Scores are averaged over the 80 answerable queries, single run, reranker on CPU:
+
+| Strategy | Recall@3 | MRR@3 | HitRate@3 | P50 latency |
+| --- | ---: | ---: | ---: | ---: |
+| BM25 | 58.1% | 0.475 | 62.5% | 15 ms |
+| Dense | 65.6% | 0.554 | 70.0% | 1.35 s |
+| Hybrid (weighted RRF) | 79.4% | 0.685 | 83.8% | 1.36 s |
+| Hybrid + BGE rerank | **87.5%** | **0.825** | **92.5%** | 5.74 s |
+
+Relevance labels are **draft** reference matches written from the knowledge base, not real user queries, so these are development diagnostics rather than production accuracy. Latency covers retrieval only. Answer-quality scores (DeepEval), per-language results, methodology and reproduction commands are in [evaluation/RESULTS.md](evaluation/RESULTS.md).
+
 <a id="getting-started"></a>
 
 ## 🚀 Getting started
+
+<a id="prerequisites"></a>
 
 ### Prerequisites
 
@@ -122,7 +147,9 @@ There is no automatic fallback to the other language's corpus. If BGE cannot loa
 
 Chat and embedding requests require network access and are subject to the provider's account limits and billing. Reranking runs locally.
 
-The following commands use **Windows PowerShell**. Run them from the repository root unless a step explicitly changes directories.
+The following commands use **Windows PowerShell**; macOS / Linux equivalents are at the end of step 6. Run them from the repository root unless a step explicitly changes directories.
+
+<a id="1-clone-and-install"></a>
 
 ### 1. Clone and install
 
@@ -140,27 +167,25 @@ Set-Location ..
 
 If PowerShell blocks `npm.ps1`, use `npm.cmd` in place of `npm`. If the Python launcher is unavailable, use your Python 3.12 executable in place of `py -3.12`.
 
+<a id="2-get-a-weatherapi-key"></a>
+
 ### 2. Get a WeatherAPI key
 
 SweepWise uses WeatherAPI's current-weather and location-search endpoints. Create your own key:
 
 1. [Register for WeatherAPI](https://www.weatherapi.com/signup.aspx).
 2. Sign in to the [account dashboard](https://www.weatherapi.com/my/) and copy your API key.
-3. In the repository root's `.env` file, set `WEATHERAPI_API_KEY=YOUR_WEATHERAPI_KEY`. Step 4 below explains how to create that file.
-4. Restart the backend after saving the configuration.
+3. In the repository root's `.env` file, set `WEATHERAPI_API_KEY=YOUR_WEATHERAPI_KEY`. Step 4 explains how to create that file.
 
 WeatherAPI offers a free plan; consult the [current plans and quotas](https://www.weatherapi.com/pricing.aspx) before deployment. The [official API documentation](https://www.weatherapi.com/docs/) explains authentication and the `/current.json` and `/search.json` endpoints used by this application.
 
-After starting SweepWise, ask "What is the weather in Sydney, Australia?" to check the integration. A missing or invalid key prevents weather lookups; product knowledge retrieval does not require a WeatherAPI key. Keep the key in the backend `.env`, not in React source files or a `VITE_` variable.
+A missing or invalid key disables weather lookups only; product knowledge retrieval does not require it. Keep the key in the backend `.env`, not in React source files or a `VITE_` variable.
+
+<a id="3-download-the-bge-reranker-from-hugging-face"></a>
 
 ### 3. Download the BGE reranker from Hugging Face
 
-**Model weights are not included in this repository. Download them separately from BAAI's public model repository:**
-
-- [BAAI/bge-reranker-v2-m3 — official model page](https://huggingface.co/BAAI/bge-reranker-v2-m3)
-- [Browse and download the model files](https://huggingface.co/BAAI/bge-reranker-v2-m3/tree/main)
-
-Download **`bge-reranker-v2-m3`**, not `bge-m3`: the latter is an embedding model, not the reranker configured here. The file listing currently totals approximately **2.29 GB**; allow additional free space for download caching and runtime memory.
+**Model weights are not included in this repository.** Download [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3) (Apache-2.0, about 2.29 GB) from BAAI's public model repository. Use `bge-reranker-v2-m3`, not `bge-m3`: the latter is an embedding model.
 
 From the repository root, use the Python environment created in step 1:
 
@@ -169,9 +194,9 @@ From the repository root, use the Python environment created in step 1:
 .\.venv\Scripts\python.exe -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='BAAI/bge-reranker-v2-m3', local_dir='../models/bge-reranker-v2-m3')"
 ```
 
-This uses Hugging Face's documented [`snapshot_download`](https://huggingface.co/docs/huggingface_hub/guides/download) function to download the complete repository into a local folder. The download requires network access to Hugging Face. If interrupted, rerun the same command; the downloader can reuse files that are already up to date.
+[`snapshot_download`](https://huggingface.co/docs/huggingface_hub/guides/download) downloads the complete model repository into a local folder. If interrupted, rerun the same command; files that are already up to date are reused. You can also download the files manually from the [files page](https://huggingface.co/BAAI/bge-reranker-v2-m3/tree/main); make sure to download the actual weight file, not a saved HTML page or a Git LFS pointer.
 
-The resulting layout is:
+The resulting layout:
 
 ```text
 workspace/
@@ -190,11 +215,9 @@ workspace/
         └── ...additional repository files
 ```
 
-Alternatively, download the six model/configuration/tokenizer files shown above from the files page into the same folder. Download the actual weight file, not a saved HTML page or a Git large-file pointer.
+Keeping weights outside the repository prevents accidental inclusion in a Git commit. The application loads the model with `local_files_only=True` and never fetches missing weights at startup. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the model's license and citation.
 
-Set `RERANKER_MODEL_PATH=../models/bge-reranker-v2-m3` in the repository root's `.env`. This is a **local folder path**, not a Hugging Face URL or model identifier. It must point to the directory containing `config.json`. Keeping weights outside the repository prevents accidental inclusion in a Git commit.
-
-The application loads this model with `local_files_only=True`: it will not fetch missing weights at startup. After downloading and configuring the path, restart the backend. If the model is absent or cannot load, the application uses hybrid retrieval without BGE reranking and returns a warning. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the model's license and citation.
+<a id="4-configure-the-environment"></a>
 
 ### 4. Configure the environment
 
@@ -221,9 +244,11 @@ FRONTEND_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 COOKIE_SECURE=false
 ```
 
-`RERANKER_MODEL_PATH` has no default; when it is unset or invalid, retrieval falls back to the fused hybrid ranking and the UI shows a warning. Relative model paths are resolved from the repository root. An absolute path is also supported.
+`RERANKER_MODEL_PATH` is a local folder path (not a Hugging Face URL) and must point to the directory containing `config.json`. It has no default; when it is unset or invalid, retrieval falls back to the fused hybrid ranking and the UI shows a warning. Relative paths are resolved from the repository root; absolute paths are also supported.
 
 Existing process environment variables take precedence over `.env`. Restart the backend after changing configuration. Keep real credentials out of tracked files.
+
+<a id="5-build-the-knowledge-indexes"></a>
 
 ### 5. Build the knowledge indexes
 
@@ -236,6 +261,8 @@ This imports `data/en/` and `data/zh/` into separate indexes. To initialize only
 Inspect the printed summary: `failed` should be empty for each selected language. Importing calls the embedding API; copying documents into `data/` alone does not create their vectors.
 
 Imports compare expected chunk IDs with the actual collection. Repeating the command skips complete documents, repairs missing chunks, and replaces obsolete chunks for updated files. Removing a file manually does not remove its stored vectors; use the knowledge management page for deletions.
+
+<a id="6-build-and-run-the-application"></a>
 
 ### 6. Build and run the application
 
@@ -255,7 +282,7 @@ Open **http://127.0.0.1:8000**, create an account, and select **English** in the
 | `http://127.0.0.1:8000/docs` | Interactive API documentation |
 | `http://127.0.0.1:8000/api/health` | Basic backend health |
 
-The health endpoint's `model_configured` flag only indicates that a DashScope key is present; it does not verify API access or successful inference.
+The health endpoint's `model_configured` flag only indicates that a DashScope key is present; it does not verify API access or successful inference. To check the weather integration, ask "What is the weather in Sydney, Australia?".
 
 <details>
 <summary>macOS / Linux command equivalents</summary>
@@ -283,6 +310,8 @@ cd ..
 ```
 
 </details>
+
+<a id="development-mode"></a>
 
 ### Development mode
 
@@ -315,6 +344,8 @@ For current-location requests, the browser may ask for location permission. An e
 
 Conversations are stored per account and remain available after refreshing the page or restarting the backend. Changing the interface language affects subsequent requests; it does not translate previously saved messages.
 
+<a id="knowledge-management"></a>
+
 ### Knowledge management
 
 Open **Manage knowledge** from the chat interface to browse the English and Chinese document collections.
@@ -326,13 +357,37 @@ Open **Manage knowledge** from the chat interface to browse the English and Chin
 - Editing a PDF edits its extracted text and saves a TXT replacement. It does not preserve the PDF layout.
 - Uploads, edits, and deletions update the selected language's index. The other language's corpus is maintained separately; translations are not generated automatically.
 
-Knowledge updates use file locks, revision checks, and recovery snapshots to coordinate file and index changes. Stale edits are rejected instead of silently overwriting a newer version. Scanned PDFs require text extraction/OCR before upload; OCR is not included.
+Knowledge updates use file locks, revision checks, and recovery snapshots to coordinate file and index changes. Stale edits are rejected instead of silently overwriting a newer version.
+
+<a id="usage-reports"></a>
 
 ### Usage reports
 
-Records are loaded from `data/external/records.csv`, configured by `external_data_path` in `config/agent.yml`. Login accounts are assigned dataset user IDs in registration order, and the assignment is persisted in SQLite. Additional accounts remain usable for chat even if no unassigned dataset user remains.
+Usage records are **simulated demo data** loaded from `data/external/records.csv`, configured by `external_data_path` in `config/agent.yml`; report tool results are marked `is_demo`. Login accounts are assigned dataset user IDs in registration order, and the assignment is persisted in SQLite. Additional accounts remain usable for chat even if no unassigned dataset user remains.
 
 An explicit report month selects that month; an unspecified month uses the latest available month for the assigned records. Requests for unavailable months return the available choices. Expressions such as "October last year" are resolved against the server's current date, so keep the server clock and timezone correct.
+
+<a id="testing"></a>
+
+## 🧪 Testing
+
+The test suites run offline: they need no API keys, network access, built indexes, or model weights. Models and external services are replaced with fakes, and outbound network connections are blocked during tests.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest
+```
+
+This runs the application tests in [`tests/`](tests/): agent graph and tool calls, authentication and conversation isolation, SSE streaming, bilingual retrieval, knowledge import and management, reports, weather, and tool retries.
+
+The evaluation code has its own suites, each in a separate virtual environment so evaluation dependencies do not affect the application:
+
+| Suite | Environment setup | Command |
+| --- | --- | --- |
+| Dataset, metrics, Ragas | [evaluation/RAGAS.md](evaluation/RAGAS.md) | `.\.venv-eval\Scripts\python.exe -m pytest -c pytest-eval.ini` |
+| DeepEval adapters | [evaluation/DEEPEVAL.md](evaluation/DEEPEVAL.md) | `.\.venv-deepeval\Scripts\python.exe -m pytest -c pytest-deepeval.ini` |
+
+Running live evaluations (which call the embedding, chat, and judge APIs) is described in [evaluation/README.md](evaluation/README.md).
 
 <a id="configuration-reference"></a>
 
@@ -344,7 +399,7 @@ An explicit report month selects that month; an unspecified month uses the lates
 | `CHAT_MODEL_NAME` | Chat model; defaults to `qwen3-max` in `config/rag.yml`. |
 | `EMBEDDING_MODEL_NAME` | Embedding model; defaults to `text-embedding-v4`. |
 | `WEATHERAPI_API_KEY` | Enables WeatherAPI weather and location tools. |
-| `RERANKER_MODEL_PATH` | Local BGE model directory; set explicitly for a standalone clone. |
+| `RERANKER_MODEL_PATH` | Local BGE model directory. No default; reranking is skipped with a warning when unset. |
 | `RERANKER_DEVICE` | Reranker device; defaults to `cpu`. Use `cuda` only with a compatible PyTorch/CUDA installation. |
 | `KNOWLEDGE_ADMIN_USERS` | Optional comma-separated administrator usernames. |
 | `DATABASE_PATH` | Optional SQLite path; defaults to `storage/chat.sqlite3`. Prefer an absolute path when overriding it. |
@@ -359,26 +414,33 @@ Retrieval settings are in [config/chroma.yml](config/chroma.yml), model defaults
 
 ```text
 SweepWise/
-├── agent/                 # Agent graph, tools, and middleware
-├── backend/               # Authentication, conversations, SSE, knowledge API
-├── frontend/              # React + TypeScript interface
-├── rag/                   # Ingestion, BM25, RRF, reranking, index maintenance
-├── model/                 # Model factories and Qwen streaming adapter
-├── prompts/               # Support, retrieval, and report prompts
-├── config/                # Model, retrieval, and data configuration
-├── utils/                 # Language, weather, dates, and record helpers
+├── agent/                  # Agent graph, tools, and middleware
+├── backend/                # Authentication, conversations, SSE, knowledge API
+├── frontend/               # React + TypeScript interface
+├── rag/                    # Ingestion, BM25, RRF, reranking, index maintenance
+├── model/                  # Model factories and Qwen streaming adapter
+├── prompts/                # Support, retrieval, and report prompts
+├── config/                 # Model, retrieval, and data configuration
+├── utils/                  # Language, weather, dates, and record helpers
 ├── data/
-│   ├── en/                # English knowledge documents
-│   ├── zh/                # Chinese knowledge documents
-│   └── external/          # Usage records
-├── app.py                 # FastAPI launcher
-├── .env.example           # Environment configuration template
-└── requirements.txt       # Python dependencies
+│   ├── en/                 # English knowledge documents
+│   ├── zh/                 # Chinese knowledge documents
+│   └── external/           # Simulated usage records
+├── tests/                  # Offline application tests
+├── evaluation/             # Retrieval and answer-quality evaluation
+│   ├── datasets/           # Versioned evaluation datasets
+│   └── results/            # Result summaries behind RESULTS.md
+├── scripts/                # Local development helpers
+├── app.py                  # FastAPI launcher
+├── .env.example            # Environment configuration template
+├── requirements.txt        # Application dependencies
+├── requirements-dev.txt    # Test runner
+└── THIRD_PARTY_NOTICES.md  # Third-party models, services, and licenses
 ```
 
 The `model/` directory contains application code, not the BGE weight files. The English corpus's `manifest.json` records translation provenance; only supported TXT/PDF documents are ingested as knowledge.
 
-Local runtime directories such as `storage/`, `chroma_db/`, and `logs/`, along with dependencies, build output, model weights, and generated evaluation runs, are excluded from the Git upload. Tests (`tests/`) and evaluation code, datasets and result summaries (`evaluation/`) are versioned; see [evaluation/RESULTS.md](evaluation/RESULTS.md). Build the frontend and initialize the indexes after cloning.
+Local runtime directories (`storage/`, `chroma_db/`, `logs/`), dependencies, build output, model weights, and generated evaluation runs are not tracked by Git. Build the frontend and initialize the indexes after cloning.
 
 <a id="troubleshooting"></a>
 
@@ -394,3 +456,19 @@ Local runtime directories such as `storage/`, `chroma_db/`, and `logs/`, along w
 | Login/session errors | Use a consistent browser hostname, check `FRONTEND_ORIGINS`, and keep `COOKIE_SECURE=false` for local HTTP. |
 | Report has no records | Check the account's dataset assignment and available months; the current calendar month may not exist in the CSV. |
 | `No module named uvicorn` | Install `requirements.txt` using the same virtual-environment Python used to launch the backend. |
+
+<a id="known-limitations"></a>
+
+## ⚠️ Known limitations
+
+- **Demo data:** Usage reports read simulated records, not a real device or account system.
+- **Streaming granularity:** SSE delivers tool, source, and answer events, but each answer is sent after the model message completes rather than token by token.
+- **Evaluation labels:** Benchmark relevance labels are draft reference matches and have not been independently reviewed.
+- **Documents:** Scanned PDFs are not supported; OCR is not included.
+- **Deployment:** SweepWise is designed for local, single-instance use with SQLite. It has no containerized deployment, request tracing, or login rate limiting yet.
+
+<a id="acknowledgements"></a>
+
+## 🙏 Acknowledgements
+
+Reranking uses [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3) by the Beijing Academy of Artificial Intelligence (Apache-2.0). Chat and embedding models are provided by Alibaba Cloud through DashScope, and weather data by [WeatherAPI.com](https://www.weatherapi.com/). Licenses, terms, and citations are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
