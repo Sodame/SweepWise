@@ -1,0 +1,89 @@
+{
+  "created_at": "2026-10-25T10:46:51.483214+00:00",
+  "dataset_sha256": "35b308692e6d047923e2fc2592fb1e7adc09fb6bfd8ef93fcad9826a872c91a0",
+  "corpus_sha256": "b6204bb097ec16ccb513a6c8e0aa33e62fe197ad1772f730f548426d7e66fdb7",
+  "settings": {
+    "modes": [
+      "bm25",
+      "dense",
+      "hybrid",
+      "rerank"
+    ],
+    "ks": [
+      1,
+      3,
+      5,
+      10
+    ],
+    "candidate_k": 12,
+    "repeats": 1,
+    "split": "all",
+    "seed": 42,
+    "warmup_ms": 15257.057100003294
+  },
+  "complete": true,
+  "row_count": 400,
+  "metadata": {
+    "python": "3.12.12 (main, Feb 12 2026, 00:40:26) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "packages": {
+      "langchain": "1.2.13",
+      "langchain-chroma": "1.1.0",
+      "chromadb": "1.5.4",
+      "rank-bm25": "0.2.2",
+      "sentence-transformers": "5.7.0",
+      "torch": "2.14.0",
+      "dashscope": "1.25.13"
+    },
+    "code_sha256": {
+      "rag/hybrid_retriever.py": "5581073685c5f00f43f6dcf9fdcee7aefa59837517cb8174dd23f9572101b8b6",
+      "rag/reranker.py": "54fa5c822a693770506a52286f08d9e6a1d5502d237537893f4a975671f6aa29",
+      "rag/vector_store.py": "c06a2fcd1d1ca824de2781699797581698e1eb4d4581d4382493dd7c5fd3670b",
+      "evaluation/retrieval.py": "822c2a2d229cc3bb9974ba86828ce81adac27323d3da6c41bf9945c354cceea6",
+      "evaluation/metrics.py": "58aa60f4c05fdffbcee039afb0e40c74a2f2e3d33f8bedd57ea0afaa31bb9e45"
+    },
+    "chroma_config": {
+      "collection_name": "agent_zh",
+      "persist_directory": "chroma_db/zh",
+      "k": 3,
+      "data_path": "data/zh",
+      "md5_hex_store": "storage/knowledge_zh.md5",
+      "allow_knowledge_file_type": [
+        "txt",
+        "pdf"
+      ],
+      "chunk_size": 200,
+      "chunk_overlap": 20,
+      "separators": [
+        "\n\n",
+        "\n",
+        ".",
+        "!",
+        "?",
+        "。",
+        "！",
+        "？",
+        " ",
+        ""
+      ],
+      "languages": {
+        "zh": {},
+        "en": {
+          "collection_name": "agent_en",
+          "persist_directory": "chroma_db/en",
+          "data_path": "data/en",
+          "md5_hex_store": "storage/knowledge_en.md5",
+          "chunk_size": 700,
+          "chunk_overlap": 70
+        }
+      }
+    },
+    "embedding_model": "text-embedding-v4",
+    "reranker_path": "bge-reranker-v2-m3 (local copy of BAAI/bge-reranker-v2-m3; path omitted)",
+    "reranker_config_sha256": "13dcd6c31d9fec9d1d8e158702072f62d7fa7d312a64b9fe057bec9a08cfe41a",
+    "reranker_device": "cpu",
+    "latency_scope": "serial retrieval only; no LLM generation/HTTP/SSE; shared dense query measured once per query and added to hybrid/rerank elapsed time; model/index warmup excluded"
+  },
+  "note": "Extracted from the local run.json (32 MB, not versioned: it contains every ranked chunk). code_sha256 refers to the code at run time."
+}

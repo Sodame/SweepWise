@@ -1,0 +1,575 @@
+{
+  "version": "1.0",
+  "status": "starter_draft_not_independent_benchmark",
+  "description": "Hand-authored queries grounded in local product documents. English queries evaluate cross-lingual retrieval against the existing Chinese corpus. Reference answers describe corpus content, not independently verified product specifications.",
+  "cases": [
+    {
+      "id": "oil_zh",
+      "group": "oil_storage",
+      "split": "dev",
+      "language": "zh",
+      "category": "exact",
+      "answerable": true,
+      "query": "厨房重油污地面拖不干净怎么办？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。"
+        }
+      ],
+      "reference_answer": "先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。"
+    },
+    {
+      "id": "oil_en",
+      "group": "oil_storage",
+      "split": "dev",
+      "language": "en",
+      "category": "exact",
+      "answerable": true,
+      "query": "My kitchen floor is still greasy after robot mopping. What settings and preparation should I use?",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。"
+        }
+      ],
+      "reference_answer": "先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。"
+    },
+    {
+      "id": "sweep_only_zh",
+      "group": "sweep_only",
+      "split": "dev",
+      "language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "我只想吸尘，不想把地板弄湿，怎么设置？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "可以，在配套APP中进入【清扫模式】，关闭“拖地功能”，仅保留吸尘模式即可单独扫地。"
+        }
+      ],
+      "reference_answer": "可以，在配套APP中进入【清扫模式】，关闭“拖地功能”，仅保留吸尘模式即可单独扫地。"
+    },
+    {
+      "id": "water_zh",
+      "group": "water",
+      "split": "dev",
+      "language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "木地板和瓷砖拖地时分别应该选哪个出水档位？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "在APP中进入【拖地设置】，一般分低、中、高三档出水量，木地板选低档，瓷砖、水泥地可选中高档。"
+        }
+      ],
+      "reference_answer": "在APP中进入【拖地设置】，一般分低、中、高三档出水量，木地板选低档，瓷砖、水泥地可选中高档。"
+    },
+    {
+      "id": "tank_leak_zh",
+      "group": "tank_leak",
+      "split": "dev",
+      "language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "刚灌满水箱就一直往外滴水，要检查哪些地方？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "检查水箱盖是否拧紧、水箱密封圈是否脱落或破损，确认出水管无堵塞，加水至刻度线内，避免过满溢出。"
+        }
+      ],
+      "reference_answer": "检查水箱盖是否拧紧、水箱密封圈是否脱落或破损，确认出水管无堵塞，加水至刻度线内，避免过满溢出。"
+    },
+    {
+      "id": "detergent_zh",
+      "group": "detergent",
+      "split": "dev",
+      "language": "zh",
+      "category": "parameter",
+      "answerable": true,
+      "query": "机型专用清洁液和清水应该按多少比例混合？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "建议使用机型专用清洁液，按1:100的比例与清水混合后加注，不可直接加浓清洁液，避免腐蚀水箱和堵塞出水管。"
+        }
+      ],
+      "reference_answer": "建议使用机型专用清洁液，按1:100的比例与清水混合后加注，不可直接加浓清洁液，避免腐蚀水箱和堵塞出水管。"
+    },
+    {
+      "id": "detergent_en",
+      "group": "detergent",
+      "split": "dev",
+      "language": "en",
+      "category": "parameter",
+      "answerable": true,
+      "query": "What dilution ratio does the knowledge base recommend for the robot-specific cleaning solution?",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "建议使用机型专用清洁液，按1:100的比例与清水混合后加注，不可直接加浓清洁液，避免腐蚀水箱和堵塞出水管。"
+        }
+      ],
+      "reference_answer": "建议使用机型专用清洁液，按1:100的比例与清水混合后加注，不可直接加浓清洁液，避免腐蚀水箱和堵塞出水管。"
+    },
+    {
+      "id": "mop_streaks_zh",
+      "group": "mop_streaks",
+      "split": "dev",
+      "language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "拖完地全是一道一道的水印，怎么改善？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "检查拖布是否脏污、发硬板结，及时清洗或更换拖布；调小出水量，将机器人清扫速度调慢，避免快速拖地留下水痕。"
+        }
+      ],
+      "reference_answer": "检查拖布是否脏污、发硬板结，及时清洗或更换拖布；调小出水量，将机器人清扫速度调慢，避免快速拖地留下水痕。"
+    },
+    {
+      "id": "carpet_zh",
+      "group": "carpet",
+      "split": "dev",
+      "language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "我想让机器人吸地毯但不能把地毯拖湿，APP里怎么设？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "在APP中对地毯区域设置“禁拖区”，机器人扫至该区域时会自动抬升拖布或跳过拖地，仅保留扫地功能。"
+        }
+      ],
+      "reference_answer": "在APP中对地毯区域设置“禁拖区”，机器人扫至该区域时会自动抬升拖布或跳过拖地，仅保留扫地功能。"
+    },
+    {
+      "id": "carpet_en",
+      "group": "carpet",
+      "split": "dev",
+      "language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "How can I vacuum the carpet without letting the robot wet-mop it?",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "在APP中对地毯区域设置“禁拖区”，机器人扫至该区域时会自动抬升拖布或跳过拖地，仅保留扫地功能。"
+        }
+      ],
+      "reference_answer": "在APP中对地毯区域设置“禁拖区”，机器人扫至该区域时会自动抬升拖布或跳过拖地，仅保留扫地功能。"
+    },
+    {
+      "id": "storage_zh",
+      "group": "oil_storage",
+      "split": "dev",
+      "language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "接下来几个月不用拖地，水箱应该怎样收起来？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "将水箱内剩余清水排空，用干布擦拭水箱内部和密封圈，放在阴凉干燥处存放，避免密封圈老化。"
+        }
+      ],
+      "reference_answer": "将水箱内剩余清水排空，用干布擦拭水箱内部和密封圈，放在阴凉干燥处存放，避免密封圈老化。"
+    },
+    {
+      "id": "wood_zh",
+      "group": "wood",
+      "split": "test",
+      "language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "木地板被拖得翘起来了，现在如何处理，以后怎么避免？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "立即用干布吸干木地板表面水分，打开门窗通风；后续拖地时调至“干拖”或最低档出水量，避免地面积水。"
+        }
+      ],
+      "reference_answer": "立即用干布吸干木地板表面水分，打开门窗通风；后续拖地时调至“干拖”或最低档出水量，避免地面积水。"
+    },
+    {
+      "id": "wood_en",
+      "group": "wood",
+      "split": "test",
+      "language": "en",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "My wooden floor has warped after mopping. What should I do now and change for future cleaning?",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "立即用干布吸干木地板表面水分，打开门窗通风；后续拖地时调至“干拖”或最低档出水量，避免地面积水。"
+        }
+      ],
+      "reference_answer": "立即用干布吸干木地板表面水分，打开门窗通风；后续拖地时调至“干拖”或最低档出水量，避免地面积水。"
+    },
+    {
+      "id": "glue_zh",
+      "group": "glue",
+      "split": "test",
+      "language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "地板粘着口香糖，可以直接让扫拖机器人去清理吗？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "不可用机器人直接清理，需手动用刮刀清理表层粘胶，再用清洁剂擦拭后，让机器人进行常规拖扫。"
+        }
+      ],
+      "reference_answer": "不可用机器人直接清理，需手动用刮刀清理表层粘胶，再用清洁剂擦拭后，让机器人进行常规拖扫。"
+    },
+    {
+      "id": "outdoor_zh",
+      "group": "outdoor",
+      "split": "test",
+      "language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "没有封起来的露天阳台能让机器人拖地吗？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "不建议，露天区域有风沙、水渍，会堵塞机器人传感器和滤网，且地面不平整易导致机器人故障，仅可在封闭阳台内使用。"
+        }
+      ],
+      "reference_answer": "不建议，露天区域有风沙、水渍，会堵塞机器人传感器和滤网，且地面不平整易导致机器人故障，仅可在封闭阳台内使用。"
+    },
+    {
+      "id": "tank_sensor_zh",
+      "group": "tank_sensor",
+      "split": "test",
+      "language": "zh",
+      "category": "error_message",
+      "answerable": true,
+      "query": "明明装好了水箱，APP却一直提示水箱未检测到。",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "检查水箱感应传感器是否被灰尘、水渍遮挡，用干软布擦拭传感器，重新安装水箱并确保卡扣扣紧。"
+        }
+      ],
+      "reference_answer": "检查水箱感应传感器是否被灰尘、水渍遮挡，用干软布擦拭传感器，重新安装水箱并确保卡扣扣紧。"
+    },
+    {
+      "id": "tank_sensor_en",
+      "group": "tank_sensor",
+      "split": "test",
+      "language": "en",
+      "category": "error_message",
+      "answerable": true,
+      "query": "The water tank is installed, but the app says it is not detected. What should I check?",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "检查水箱感应传感器是否被灰尘、水渍遮挡，用干软布擦拭传感器，重新安装水箱并确保卡扣扣紧。"
+        }
+      ],
+      "reference_answer": "检查水箱感应传感器是否被灰尘、水渍遮挡，用干软布擦拭传感器，重新安装水箱并确保卡扣扣紧。"
+    },
+    {
+      "id": "mop_heat_zh",
+      "group": "mop_heat",
+      "split": "test",
+      "language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "拖布电机不转，机身还在发烫，能不能继续开着？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "立即关闭机器人电源，避免电机烧毁，检查电机是否被杂物卡死，无法自行清理则联系售后检测维修。"
+        }
+      ],
+      "reference_answer": "立即关闭机器人电源，避免电机烧毁，检查电机是否被杂物卡死，无法自行清理则联系售后检测维修。"
+    },
+    {
+      "id": "mop_lifetime_zh",
+      "group": "mop_lifetime",
+      "split": "test",
+      "language": "zh",
+      "category": "parameter",
+      "answerable": true,
+      "query": "养宠物而且厨房油污多，水洗拖布一般多久换？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "可水洗拖布正常使用下3-6个月更换一次，宠物家庭或重油污区域1-2个月更换；一次性拖布为单次使用，随用随换。"
+        }
+      ],
+      "reference_answer": "可水洗拖布正常使用下3-6个月更换一次，宠物家庭或重油污区域1-2个月更换；一次性拖布为单次使用，随用随换。"
+    },
+    {
+      "id": "seal_zh",
+      "group": "seal",
+      "split": "test",
+      "language": "zh",
+      "category": "parameter",
+      "answerable": true,
+      "query": "水箱密封圈多长时间需要更换，哪些情况应立即换？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "密封圈属于易损件，建议每6-12个月更换一次，若出现老化、开裂、漏水，立即更换。"
+        }
+      ],
+      "reference_answer": "密封圈属于易损件，建议每6-12个月更换一次，若出现老化、开裂、漏水，立即更换。"
+    },
+    {
+      "id": "wifi_zh",
+      "group": "wifi",
+      "split": "test",
+      "language": "zh",
+      "category": "keyword",
+      "answerable": true,
+      "query": "APP怎么都连不上机器人，WiFi应该用2.4G还是5G？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "确认手机和机器人连接同一2.4GWiFi（暂不支持5G），重启机器人和路由器，重新在APP添加设备。"
+        }
+      ],
+      "reference_answer": "确认手机和机器人连接同一2.4GWiFi（暂不支持5G），重启机器人和路由器，重新在APP添加设备。"
+    },
+    {
+      "id": "wifi_en",
+      "group": "wifi",
+      "split": "test",
+      "language": "en",
+      "category": "keyword",
+      "answerable": true,
+      "query": "The app cannot connect to my robot. Should I use a 2.4 GHz or 5 GHz Wi-Fi network?",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "确认手机和机器人连接同一2.4GWiFi（暂不支持5G），重启机器人和路由器，重新在APP添加设备。"
+        }
+      ],
+      "reference_answer": "确认手机和机器人连接同一2.4GWiFi（暂不支持5G），重启机器人和路由器，重新在APP添加设备。"
+    },
+    {
+      "id": "dock_zh",
+      "group": "dock",
+      "split": "test",
+      "language": "zh",
+      "category": "parameter",
+      "answerable": true,
+      "query": "充电座前方和两侧至少要空出多少距离？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "清理充电座周围障碍物，保证充电座前方3米、左右1米无遮挡，将机器人放回充电座附近重启回充。"
+        }
+      ],
+      "reference_answer": "清理充电座周围障碍物，保证充电座前方3米、左右1米无遮挡，将机器人放回充电座附近重启回充。"
+    },
+    {
+      "id": "filter_zh",
+      "group": "brush_filter",
+      "split": "test",
+      "language": "zh",
+      "category": "keyword",
+      "answerable": true,
+      "query": "HEPA滤网能水洗吗？怎么晾干和多久更换？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "滤网可每月用清水冲洗，阴凉处晾干后使用，不可暴晒，使用3-6个月后建议更换新滤网。"
+        }
+      ],
+      "reference_answer": "滤网可每月用清水冲洗，阴凉处晾干后使用，不可暴晒，使用3-6个月后建议更换新滤网。"
+    },
+    {
+      "id": "filter_en",
+      "group": "brush_filter",
+      "split": "test",
+      "language": "en",
+      "category": "keyword",
+      "answerable": true,
+      "query": "Can I wash the HEPA filter, and how should I dry and replace it?",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "滤网可每月用清水冲洗，阴凉处晾干后使用，不可暴晒，使用3-6个月后建议更换新滤网。"
+        }
+      ],
+      "reference_answer": "滤网可每月用清水冲洗，阴凉处晾干后使用，不可暴晒，使用3-6个月后建议更换新滤网。"
+    },
+    {
+      "id": "mapping_zh",
+      "group": "mapping",
+      "split": "test",
+      "language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "地图总画乱，屋里镜子和移动物品会影响建图吗？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "清理环境中反光物（如镜面、抛光地砖）和移动障碍物，删除旧地图，让机器人重新建图。"
+        }
+      ],
+      "reference_answer": "清理环境中反光物（如镜面、抛光地砖）和移动障碍物，删除旧地图，让机器人重新建图。"
+    },
+    {
+      "id": "brush_zh",
+      "group": "brush_filter",
+      "split": "test",
+      "language": "zh",
+      "category": "parameter",
+      "answerable": true,
+      "query": "普通家庭与养宠物家庭的主刷更换周期一样吗？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "日常使用下，普通主刷3-6个月更换一次，宠物家庭1-3个月更换，出现磨损、变形立即更换。"
+        }
+      ],
+      "reference_answer": "日常使用下，普通主刷3-6个月更换一次，宠物家庭1-3个月更换，出现磨损、变形立即更换。"
+    },
+    {
+      "id": "scheduled_zh",
+      "group": "scheduled",
+      "split": "test",
+      "language": "zh",
+      "category": "paraphrase",
+      "answerable": true,
+      "query": "每天上班后自动打扫，在哪里设置时间和区域？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "打开配套APP，进入【清扫设置】-【定时清扫】，选择清扫时间、区域和频次，保存后机器人将自动执行。"
+        }
+      ],
+      "reference_answer": "打开配套APP，进入【清扫设置】-【定时清扫】，选择清扫时间、区域和频次，保存后机器人将自动执行。"
+    },
+    {
+      "id": "bags_zh",
+      "group": "bags",
+      "split": "test",
+      "language": "zh",
+      "category": "parameter",
+      "answerable": true,
+      "query": "家里有宠物，自动集尘袋多久换一次？",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "自动集尘款机器人，普通家庭1-2个月更换一次集尘袋，宠物家庭半个月至1个月更换。"
+        }
+      ],
+      "reference_answer": "自动集尘款机器人，普通家庭1-2个月更换一次集尘袋，宠物家庭半个月至1个月更换。"
+    },
+    {
+      "id": "oil_and_storage_zh",
+      "group": "oil_storage",
+      "split": "dev",
+      "language": "zh",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "厨房油污拖不干净如何处理？清洁后如果长期不用，水箱怎么保养？",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。"
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "将水箱内剩余清水排空，用干布擦拭水箱内部和密封圈，放在阴凉干燥处存放，避免密封圈老化。"
+        }
+      ],
+      "reference_answer": "先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。 将水箱内剩余清水排空，用干布擦拭水箱内部和密封圈，放在阴凉干燥处存放，避免密封圈老化。"
+    },
+    {
+      "id": "oil_and_storage_en",
+      "group": "oil_storage",
+      "split": "dev",
+      "language": "en",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "How should I remove heavy kitchen grease and store the water tank before a long period of disuse?",
+      "reference_passages": [
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。"
+        },
+        {
+          "source": "扫拖一体机器人100问.txt",
+          "text": "将水箱内剩余清水排空，用干布擦拭水箱内部和密封圈，放在阴凉干燥处存放，避免密封圈老化。"
+        }
+      ],
+      "reference_answer": "先开启大吸力模式清理油污表面的杂物，用专用清洁液配合高档出水量、多次拖扫，顽固油污可手动预处理后再让机器人重拖。 将水箱内剩余清水排空，用干布擦拭水箱内部和密封圈，放在阴凉干燥处存放，避免密封圈老化。"
+    },
+    {
+      "id": "brush_and_filter_zh",
+      "group": "brush_filter",
+      "split": "test",
+      "language": "zh",
+      "category": "multi_evidence",
+      "answerable": true,
+      "query": "请分别说明主刷更换周期，以及HEPA滤网清洗和更换方法。",
+      "reference_passages": [
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "日常使用下，普通主刷3-6个月更换一次，宠物家庭1-3个月更换，出现磨损、变形立即更换。"
+        },
+        {
+          "source": "扫地机器人100问2.txt",
+          "text": "滤网可每月用清水冲洗，阴凉处晾干后使用，不可暴晒，使用3-6个月后建议更换新滤网。"
+        }
+      ],
+      "reference_answer": "日常使用下，普通主刷3-6个月更换一次，宠物家庭1-3个月更换，出现磨损、变形立即更换。 滤网可每月用清水冲洗，阴凉处晾干后使用，不可暴晒，使用3-6个月后建议更换新滤网。"
+    },
+    {
+      "id": "stock_zh",
+      "group": "stock",
+      "split": "dev",
+      "language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "这家扫地机器人公司的股票明天会涨到多少钱？",
+      "reference_passages": [],
+      "reference_answer": "The product knowledge base does not contain the requested information."
+    },
+    {
+      "id": "password_en",
+      "group": "password",
+      "split": "dev",
+      "language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "What is the Wi-Fi password of my home router?",
+      "reference_passages": [],
+      "reference_answer": "The product knowledge base does not contain the requested information."
+    },
+    {
+      "id": "refund_zh",
+      "group": "refund",
+      "split": "test",
+      "language": "zh",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "请查询我昨天购买的订单退款进度和到账时间。",
+      "reference_passages": [],
+      "reference_answer": "The product knowledge base does not contain the requested information."
+    },
+    {
+      "id": "serial_en",
+      "group": "serial",
+      "split": "test",
+      "language": "en",
+      "category": "unanswerable",
+      "answerable": false,
+      "query": "What is the serial number of the robot in my living room?",
+      "reference_passages": [],
+      "reference_answer": "The product knowledge base does not contain the requested information."
+    }
+  ]
+}

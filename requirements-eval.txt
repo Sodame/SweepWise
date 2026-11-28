@@ -1,0 +1,6 @@
+# Offline scoring environment only. Do not install over the application environment.
+# Install requirements-eval.lock.txt for the fully pinned, tested dependency set.
+ragas==0.4.3
+# 0.4.2 removes vertexai, which Ragas 0.4.3 imports at startup.
+langchain-community==0.4.1
+pytest==9.1.1
