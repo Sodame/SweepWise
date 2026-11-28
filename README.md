@@ -10,6 +10,11 @@ SweepWise brings product knowledge, live weather, and account-linked usage recor
 
 **Core stack:** Python · LangChain · LangGraph · Qwen · Chroma · BM25 · BGE Reranker · FastAPI · React · TypeScript · SQLite
 
+<p align="center">
+  <img src="docs/demo.gif" alt="SweepWise demo: a knowledge-base answer with expandable sources, a Sydney weather-aware recommendation, and a simulated monthly usage report" width="900">
+</p>
+<p align="center"><sub>Knowledge-base answer with sources · weather-aware advice for Sydney · simulated monthly usage report (English UI, <code>qwen-max</code>)</sub></p>
+
 ## 🧭 Table of contents
 
 - [✨ Features](#features)
@@ -436,6 +441,7 @@ SweepWise/
 ├── evaluation/             # Retrieval and answer-quality evaluation
 │   ├── datasets/           # Versioned evaluation datasets
 │   └── results/            # Result summaries behind RESULTS.md
+├── docs/                   # Demo recording
 ├── scripts/                # Local development helpers
 ├── app.py                  # FastAPI launcher
 ├── .env.example            # Environment configuration template
