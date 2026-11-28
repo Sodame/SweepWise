@@ -1,5 +1,9 @@
 # 🤖 SweepWise
 
+[![Tests](https://github.com/Sodame/SweepWise/actions/workflows/tests.yml/badge.svg)](https://github.com/Sodame/SweepWise/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+
 **An AI support assistant for robotic vacuums, powered by tool-calling agents and hybrid retrieval.**
 
 SweepWise brings product knowledge, live weather, and account-linked usage records into a conversational support experience. It helps users troubleshoot cleaning problems, maintain their devices, compare products, and generate monthly usage reports. English and Chinese interfaces use separate knowledge indexes, so retrieval follows the language selected in the application.
@@ -31,6 +35,7 @@ SweepWise brings product knowledge, live weather, and account-linked usage recor
 - [🛠️ Troubleshooting](#troubleshooting)
 - [⚠️ Known limitations](#known-limitations)
 - [🙏 Acknowledgements](#acknowledgements)
+- [📄 License](#license)
 
 <a id="features"></a>
 
@@ -371,7 +376,7 @@ An explicit report month selects that month; an unspecified month uses the lates
 
 ## 🧪 Testing
 
-The test suites run offline: they need no API keys, network access, built indexes, or model weights. Models and external services are replaced with fakes, and outbound network connections are blocked during tests.
+The test suites run offline, locally and in [GitHub Actions](https://github.com/Sodame/SweepWise/actions/workflows/tests.yml) on every push and pull request: they need no API keys, network access, built indexes, or model weights. Models and external services are replaced with fakes, and outbound network connections are blocked during tests.
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
@@ -414,6 +419,7 @@ Retrieval settings are in [config/chroma.yml](config/chroma.yml), model defaults
 
 ```text
 SweepWise/
+├── .github/workflows/      # CI: offline tests and frontend build
 ├── agent/                  # Agent graph, tools, and middleware
 ├── backend/                # Authentication, conversations, SSE, knowledge API
 ├── frontend/               # React + TypeScript interface
@@ -435,7 +441,8 @@ SweepWise/
 ├── .env.example            # Environment configuration template
 ├── requirements.txt        # Application dependencies
 ├── requirements-dev.txt    # Test runner
-└── THIRD_PARTY_NOTICES.md  # Third-party models, services, and licenses
+├── THIRD_PARTY_NOTICES.md  # Third-party models, services, and licenses
+└── LICENSE                 # MIT License
 ```
 
 The `model/` directory contains application code, not the BGE weight files. The English corpus's `manifest.json` records translation provenance; only supported TXT/PDF documents are ingested as knowledge.
@@ -472,3 +479,9 @@ Local runtime directories (`storage/`, `chroma_db/`, `logs/`), dependencies, bui
 ## 🙏 Acknowledgements
 
 Reranking uses [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3) by the Beijing Academy of Artificial Intelligence (Apache-2.0). Chat and embedding models are provided by Alibaba Cloud through DashScope, and weather data by [WeatherAPI.com](https://www.weatherapi.com/). Licenses, terms, and citations are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+<a id="license"></a>
+
+## 📄 License
+
+SweepWise is released under the [MIT License](LICENSE). Third-party models and services keep their own licenses and terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
