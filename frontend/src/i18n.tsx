@@ -59,6 +59,7 @@ const en: Record<string, string> = {
   '生成超时，请重试。': 'Generation timed out. Please try again.', '模型未返回文本，请重试。': 'The model returned no text. Please try again.',
   '工具执行完成': 'Tool completed', '查询失败，正在处理': 'Handling a tool error', '正在确认查询条件': 'Clarifying the request', '正在调用工具': 'Calling tool',
   'BGE 重排序暂不可用，本次使用 BM25 与向量混合检索结果。': 'BGE reranking is unavailable. Using BM25 and vector retrieval results.',
+  '本回答未检索知识库，内容可能不准确，请以产品说明书为准。': 'This answer was not checked against the knowledge base and may be inaccurate. Check your product manual.',
   'Failed to fetch': 'Unable to connect to the server. Check your connection and try again.',
 }
 export function translate(text: string, language: Language = currentLanguage): string {

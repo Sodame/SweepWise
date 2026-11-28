@@ -10,6 +10,9 @@ from agent.tools.tool_status import tool_status
 from utils.report_dates import current_date, resolve_report_month
 
 
+UNGROUNDED_WARNING = '本回答未检索知识库，内容可能不准确，请以产品说明书为准。'
+
+
 def text_content(content):
     if isinstance(content, str):
         return content
@@ -25,7 +28,9 @@ class ReactAgent:
             middleware=[monitor_tool, log_before_model, report_prompt_switch])
 
     def stream(self, messages, user):
-        context = {'report': False, 'user_id': user['id'], 'username': user['username'], 'sources': [], 'warnings': []}
+        context = {'report': False, 'retrieved': False, 'user_id': user['id'], 'username': user['username'],
+                   'sources': [], 'warnings': []}
+        answered = False
         context.update(report_user_id=user.get('report_user_id'), report_records_path=user.get('report_records_path'))
         context['language'] = 'en' if user.get('language') == 'en' else 'zh'
         context['browser_location'] = user.get('browser_location')
@@ -53,7 +58,11 @@ class ReactAgent:
                         if not message.tool_calls and not message.invalid_tool_calls:
                             text = text_content(message.content)
                             if text:
+                                answered = True
                                 yield {'type': 'token', 'content': text}
+        if answered and not context['report'] and not context['retrieved']:
+            # Prompts alone do not guarantee a lookup; never let an ungrounded answer pass silently.
+            context['warnings'].append(UNGROUNDED_WARNING)
         for warning in context['warnings']:
             yield {'type': 'warning', 'message': translate(warning, context['language'])}
         if context['sources']:

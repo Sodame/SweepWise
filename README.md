@@ -85,6 +85,8 @@ Each request carries its own authenticated user, selected language, available br
 
 The agent uses a dynamic prompt for general support or report generation. Report middleware applies the resolved month to the data lookup, helping prevent errors such as interpreting "October last year" against an outdated year.
 
+The system prompt requires a knowledge-base lookup before product answers. Because a model can still skip that lookup, any non-report answer produced without retrieval is delivered with a visible warning instead of passing as a grounded answer.
+
 Tool outcomes distinguish successful execution, requests for clarification, and errors. The UI receives these outcomes through Server-Sent Events (SSE). Model messages are checked for tool calls before their text is displayed, so an intermediate planning message is not shown as the final answer. Answer text is emitted after a completed model message; this is not a guarantee of token-by-token delivery.
 
 | Tool | Purpose |
@@ -238,7 +240,7 @@ Edit `.env` and set these values:
 
 ```dotenv
 DASHSCOPE_API_KEY=YOUR_DASHSCOPE_API_KEY
-CHAT_MODEL_NAME=qwen3-max
+CHAT_MODEL_NAME=qwen-max
 EMBEDDING_MODEL_NAME=text-embedding-v4
 WEATHERAPI_API_KEY=YOUR_WEATHERAPI_KEY
 
@@ -401,7 +403,7 @@ Running live evaluations (which call the embedding, chat, and judge APIs) is des
 | Variable | Purpose |
 | --- | --- |
 | `DASHSCOPE_API_KEY` | Credentials for chat and embedding requests. |
-| `CHAT_MODEL_NAME` | Chat model; defaults to `qwen3-max` in `config/rag.yml`. |
+| `CHAT_MODEL_NAME` | Chat model; defaults to `qwen-max` in `config/rag.yml`. The model must support tool calling and be available to your DashScope account. |
 | `EMBEDDING_MODEL_NAME` | Embedding model; defaults to `text-embedding-v4`. |
 | `WEATHERAPI_API_KEY` | Enables WeatherAPI weather and location tools. |
 | `RERANKER_MODEL_PATH` | Local BGE model directory. No default; reranking is skipped with a warning when unset. |

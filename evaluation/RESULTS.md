@@ -67,8 +67,8 @@ per-case scores and judge reasons are in `per-query.csv`.
 The first answer-generation run used the app's configured `qwen3-max` and all
 generations failed. DashScope returned `HTTP 404 InvalidParameter: Model not exist`,
 but LangChain's Tongyi error handling raised `KeyError: 'request'` instead, hiding the
-real cause. The evaluation CLI now takes `--model` for a per-process override; the app
-default still needs to be checked for the account's region. Details:
+real cause. The evaluation CLI now takes `--model` for a per-process override, and the
+app default has since been changed to `qwen-max`. Details:
 [`archive/DEEPEVAL_RESULTS.md`](archive/DEEPEVAL_RESULTS.md).
 
 ## Reproduce
@@ -76,7 +76,7 @@ default still needs to be checked for the account's region. Details:
 Offline tests (no keys, no network, no model weights):
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest                                  # application, 69 tests
+.\.venv\Scripts\python.exe -m pytest                                  # application, 73 tests
 .\.venv-eval\Scripts\python.exe -m pytest -c pytest-eval.ini          # dataset, metrics, Ragas
 .\.venv-deepeval\Scripts\python.exe -m pytest -c pytest-deepeval.ini  # DeepEval adapters
 ```

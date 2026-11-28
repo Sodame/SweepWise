@@ -26,6 +26,7 @@ def get_rag(language='zh'):
 @tool(description="从向量存储中检索参考资料")
 def rag_summarize(query: str, runtime: ToolRuntime[dict]) -> str:
     language = runtime.context.get('language', 'zh')
+    runtime.context['retrieved'] = True
     rag = get_rag(language)
     docs, warning = rag.retrieve(query)
     runtime.context['sources'].extend(rag.sources(docs))
