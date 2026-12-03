@@ -11,6 +11,7 @@ from langchain_core.embeddings import DeterministicFakeEmbedding
 from rag.vector_store import VectorStoreService
 from rag.rag_service import RagSummarizeService
 from agent.tools import agent_tools
+from agent.tools import core as tool_core
 
 
 class BilingualRagTests(unittest.TestCase):
@@ -35,7 +36,7 @@ class BilingualRagTests(unittest.TestCase):
                 for store in stores.values(): store.vector_store.delete_collection()
 
     def test_concurrent_service_cache_keys_include_language(self):
-        with patch.object(agent_tools,'_rag',{}), patch.object(agent_tools,'RagSummarizeService',side_effect=lambda language:SimpleNamespace(language=language)) as factory:
+        with patch.object(tool_core,'_rag',{}), patch.object(tool_core,'RagSummarizeService',side_effect=lambda language:SimpleNamespace(language=language)) as factory:
             languages=['zh','en']*10
             with ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(agent_tools.get_rag,languages))
             self.assertEqual([r.language for r in results],languages)

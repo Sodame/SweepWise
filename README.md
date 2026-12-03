@@ -34,6 +34,7 @@ SweepWise brings product knowledge, live weather, and account-linked usage recor
 - [💬 Using SweepWise](#using-sweepwise)
   - [Knowledge management](#knowledge-management)
   - [Usage reports](#usage-reports)
+- [🔌 MCP server](#mcp-server)
 - [🧪 Testing](#testing)
 - [⚙️ Configuration reference](#configuration-reference)
 - [📁 Repository layout](#repository-layout)
@@ -53,6 +54,7 @@ SweepWise brings product knowledge, live weather, and account-linked usage recor
 - **Contextual recommendations:** WeatherAPI supplies location search and current weather to support location-aware maintenance advice.
 - **Monthly reports:** Report tools read the (simulated) records assigned to the authenticated account and resolve relative dates against the server's current date.
 - **Knowledge management:** Administrators can upload, edit, and delete documents in the browser; other signed-in users have read-only access.
+- **MCP server:** The knowledge base and weather lookup are also available to MCP clients such as Claude Desktop and Claude Code, over stdio or Streamable HTTP.
 - **Persistent conversations:** Account authentication, conversation ownership checks, Markdown answers, source references, and tool status events are built into the chat interface.
 
 <a id="architecture"></a>
@@ -379,6 +381,48 @@ Usage records are **simulated demo data** loaded from `data/external/records.csv
 
 An explicit report month selects that month; an unspecified month uses the latest available month for the assigned records. Requests for unavailable months return the available choices. Expressions such as "October last year" are resolved against the server's current date, so keep the server clock and timezone correct.
 
+<a id="mcp-server"></a>
+
+## 🔌 MCP server
+
+[`mcp_server/`](mcp_server/) exposes SweepWise's knowledge base and weather lookup through the [Model Context Protocol](https://modelcontextprotocol.io), so other assistants can use them. It shares its retrieval and weather logic with the agent ([`agent/tools/core.py`](agent/tools/core.py)) and needs the same setup: steps 1–5 of [Getting started](#getting-started).
+
+| Tool | What it does |
+| --- | --- |
+| `search_knowledge(query, language="en")` | Hybrid retrieval with reranking over the English (`en`) or Chinese (`zh`) knowledge base. Returns the top passages as text, and the source list (file, preview, rerank score) as structured content. |
+| `get_weather(city, country, location_id)` | Current weather from WeatherAPI. When several places share a name, returns `needs_clarification` with candidates; the client calls again with the chosen `location_id`. |
+
+Only tools that need no account are exposed. Usage reports stay in the web app until the MCP server authenticates its callers, because a model must never choose whose records it reads.
+
+**stdio (local clients).** Add the server to the client's MCP configuration, for example `claude_desktop_config.json`. Use absolute paths; the server finds `.env`, the configuration and the indexes relative to its own folder:
+
+```json
+{
+  "mcpServers": {
+    "sweepwise": {
+      "command": "C:\\path\\to\\SweepWise\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\path\\to\\SweepWise\\mcp_server\\__main__.py"]
+    }
+  }
+}
+```
+
+With Claude Code:
+
+```powershell
+claude mcp add sweepwise -- C:\path\to\SweepWise\.venv\Scripts\python.exe C:\path\to\SweepWise\mcp_server\__main__.py
+```
+
+**Streamable HTTP.** Serves `http://127.0.0.1:8030/mcp`:
+
+```powershell
+.\.venv\Scripts\python.exe -m mcp_server --http --port 8030
+```
+
+It binds to localhost by default. The HTTP endpoint has no authentication, and every call spends your DashScope and WeatherAPI quota, so do not expose it on a public address.
+
+The first knowledge search in a new server process loads the BGE reranker, which takes several seconds.
+
 <a id="testing"></a>
 
 ## 🧪 Testing
@@ -390,7 +434,7 @@ The test suites run offline, locally and in [GitHub Actions](https://github.com/
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-This runs the application tests in [`tests/`](tests/): agent graph and tool calls, authentication and conversation isolation, SSE streaming, bilingual retrieval, knowledge import and management, reports, weather, and tool retries.
+This runs the application tests in [`tests/`](tests/): agent graph and tool calls, authentication and conversation isolation, SSE streaming, bilingual retrieval, knowledge import and management, reports, weather, tool retries, and the MCP server (through an in-memory MCP client).
 
 The evaluation code has its own suites, each in a separate virtual environment so evaluation dependencies do not affect the application:
 
@@ -430,6 +474,7 @@ SweepWise/
 ├── agent/                  # Agent graph, tools, and middleware
 ├── backend/                # Authentication, conversations, SSE, knowledge API
 ├── frontend/               # React + TypeScript interface
+├── mcp_server/             # MCP server: knowledge search and weather tools
 ├── rag/                    # Ingestion, BM25, RRF, reranking, index maintenance
 ├── model/                  # Model factories and Qwen streaming adapter
 ├── prompts/                # Support, retrieval, and report prompts
