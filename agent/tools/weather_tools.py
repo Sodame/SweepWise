@@ -5,6 +5,7 @@ from typing import Annotated
 from pydantic import BeforeValidator
 from langchain.tools import ToolRuntime
 from langchain_core.tools import tool
+from agent.tools.core import clarification, pick_city, validate_city
 from utils.weather_client import WeatherError, current_weather, search_locations
 
 
@@ -64,19 +65,11 @@ def get_weather(runtime: ToolRuntime[dict], city: OptionalText = '', country: Op
                 raise WeatherError('invalid_location_id', '请先使用城市名称查询，再从本轮候选结果中选择 location_id，不得猜测 ID。')
             latitude, longitude = selected['lat'], selected['lon']
         elif city.strip():
-            city = city.strip()
-            if len(city) > 120 or ':' in city or not any(character.isalpha() for character in city):
-                raise WeatherError('invalid_city', '请提供城市名称和国家；当前位置请使用浏览器定位按钮。')
-            matches = search_locations(city)
-            if not matches:
-                raise WeatherError('city_not_found', '未找到对应城市，请补充国家或尝试英文城市名。')
+            matches = search_locations(validate_city(city))
             context.setdefault('weather_candidates', {}).update({item['id']: item for item in matches})
-            filtered = [item for item in matches if str(item.get('country') or '').casefold() == country.strip().casefold()] if country.strip() else matches
-            if len(filtered) != 1:
-                return _json({'source': 'WeatherAPI.com', 'needs_clarification': True,
-                    'message': '请根据用户已明确提供的国家/地区选择候选 ID；仍无法唯一确定时先询问用户，不得直接取第一项。',
-                    'candidates': [{**item, 'location_id': item['id']} for item in (filtered or matches)]})
-            selected = filtered[0]
+            selected, candidates = pick_city(matches, country)
+            if selected is None:
+                return _json(clarification(candidates))
             latitude, longitude = selected['lat'], selected['lon']
         else:
             if country.strip():

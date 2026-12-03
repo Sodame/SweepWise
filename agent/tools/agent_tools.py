@@ -1,41 +1,24 @@
 from agent.tools.weather_tools import get_weather, get_user_location
 from utils.logger_handler import logger
 from langchain_core.tools import tool
-from rag.rag_service import RagSummarizeService
 from utils.report_dates import current_date
 from langchain.tools import ToolRuntime
 from utils.config_handler import agent_conf
 from utils.path_tool import get_abs_path
 from utils.usage_records import load_usage_records
+from agent.tools.core import get_rag, search_knowledge
 import json
-import threading
-
-_rag = {}
-_rag_lock = threading.Lock()
-
-
-def get_rag(language='zh'):
-    if language not in {'zh', 'en'}:
-        raise ValueError('Unsupported knowledge language')
-    with _rag_lock:
-        if language not in _rag:
-            _rag[language] = RagSummarizeService(language)
-        return _rag[language]
 
 
 @tool(description="从向量存储中检索参考资料")
 def rag_summarize(query: str, runtime: ToolRuntime[dict]) -> str:
     language = runtime.context.get('language', 'zh')
     runtime.context['retrieved'] = True
-    rag = get_rag(language)
-    docs, warning = rag.retrieve(query)
-    runtime.context['sources'].extend(rag.sources(docs))
-    if warning:
-        runtime.context['warnings'].append(warning)
-    if not docs:
-        return ('No matching information in the English knowledge base. Tell the user honestly; do not invent an answer.'
-                if language == 'en' else '知识库未找到相关资料，请如实告知用户，不要编造。')
-    return rag.context(docs, language=language)
+    result = search_knowledge(query, language, get_rag(language))
+    runtime.context['sources'].extend(result.sources)
+    if result.warning:
+        runtime.context['warnings'].append(result.warning)
+    return result.text
 
 
 @tool(description="获取用户的ID，以纯字符串形式返回")

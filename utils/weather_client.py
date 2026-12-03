@@ -31,11 +31,11 @@ def _provider_error(body, fallback='provider_error'):
     return WeatherError(code, ERRORS.get(code, '天气服务暂时不可用，请稍后重试。'))
 
 
-def weather_request(endpoint, query):
+def weather_request(endpoint, query, lang='zh'):
     key = (os.getenv('WEATHERAPI_API_KEY') or '').strip()
     if not key:
         raise WeatherError('missing_key', ERRORS[1002])
-    url = 'https://api.weatherapi.com/v1/' + endpoint + '?' + urlencode({'key': key, 'q': query, 'lang': 'zh'})
+    url = 'https://api.weatherapi.com/v1/' + endpoint + '?' + urlencode({'key': key, 'q': query, 'lang': lang})
     try:
         with urlopen(url, timeout=10) as response:
             body = json.load(response)
@@ -55,8 +55,8 @@ def weather_request(endpoint, query):
     return body
 
 
-def search_locations(city):
-    result = weather_request('search.json', city)
+def search_locations(city, lang='zh'):
+    result = weather_request('search.json', city, lang)
     if not isinstance(result, list):
         raise WeatherError('invalid_response', '城市搜索服务返回格式异常。')
     return [{key: item.get(key) for key in ('id', 'name', 'region', 'country', 'lat', 'lon')}
@@ -64,8 +64,17 @@ def search_locations(city):
             and isinstance(item.get('lat'), (int, float)) and isinstance(item.get('lon'), (int, float))]
 
 
-def current_weather(latitude, longitude):
-    result = weather_request('current.json', f'{latitude},{longitude}')
+def current_weather(latitude, longitude, lang='zh'):
+    return current_weather_query(f'{latitude},{longitude}', lang)
+
+
+def current_weather_by_id(location_id, lang='zh'):
+    """Look up a place by the id that search.json returned (WeatherAPI's `id:<n>` query)."""
+    return current_weather_query(f'id:{int(location_id)}', lang)
+
+
+def current_weather_query(query, lang='zh'):
+    result = weather_request('current.json', query, lang)
     if not isinstance(result, dict) or not isinstance(result.get('location'), dict) or not isinstance(result.get('current'), dict):
         raise WeatherError('invalid_response', '天气服务返回的数据缺少城市或天气信息。')
     location, current = result['location'], result['current']
