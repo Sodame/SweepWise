@@ -1,0 +1,27 @@
+# One-command start: copy .env.example to .env, add your API keys, then `docker compose up --build`.
+# Open http://localhost:8000.
+services:
+  app:
+    build: .
+    image: sweepwise
+    env_file: .env
+    environment:
+      # Paths inside the container; these override any local paths in .env.
+      DATABASE_PATH: /app/storage/chat.sqlite3
+      # The 2.2 GB reranker is not in the image. Add docker-compose.reranker.yml to use it.
+      RERANKER_ENABLED: "false"
+      RERANKER_MODEL_PATH: ""
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - storage:/app/storage        # accounts, conversations, knowledge transactions and backups
+      - indexes:/app/chroma_db      # vector indexes
+      - knowledge:/app/data         # knowledge documents (edited from the admin page)
+      - logs:/app/logs
+    restart: unless-stopped
+
+volumes:
+  storage:
+  indexes:
+  knowledge:
+  logs:

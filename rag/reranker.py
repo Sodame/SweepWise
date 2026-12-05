@@ -6,6 +6,15 @@ from langchain_core.documents import Document
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def reranker_enabled():
+    """RERANKER_ENABLED=false turns reranking off on purpose (e.g. a small server without the model).
+
+    Then retrieval returns the fused hybrid ranking without a warning; an enabled reranker that
+    fails still falls back with a warning.
+    """
+    return os.getenv('RERANKER_ENABLED', 'true').strip().lower() not in {'false', '0', 'no', 'off'}
+
+
 def resolve_model_path():
     """Return the configured local reranker directory, or None when unset.
 

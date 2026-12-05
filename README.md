@@ -23,6 +23,7 @@ SweepWise brings product knowledge, live weather, and account-linked usage recor
   - [Retrieval pipeline](#retrieval-pipeline)
 - [📊 Evaluation](#evaluation)
 - [🚀 Getting started](#getting-started)
+  - [Quick start with Docker](#quick-start-with-docker)
   - [Prerequisites](#prerequisites)
   - [1. Clone and install](#1-clone-and-install)
   - [2. Get a WeatherAPI key](#2-get-a-weatherapi-key)
@@ -148,6 +149,33 @@ Relevance labels are **draft** reference matches written from the knowledge base
 <a id="getting-started"></a>
 
 ## 🚀 Getting started
+
+<a id="quick-start-with-docker"></a>
+
+### Quick start with Docker
+
+The fastest way to try SweepWise. You need [Docker](https://docs.docker.com/get-docker/), a DashScope API key and, for weather answers, a WeatherAPI key ([step 2](#2-get-a-weatherapi-key)).
+
+```powershell
+git clone https://github.com/Sodame/SweepWise.git
+cd SweepWise
+Copy-Item .env.example .env   # then add DASHSCOPE_API_KEY and WEATHERAPI_API_KEY
+docker compose up --build
+```
+
+Open **http://localhost:8000**. The first start builds the English and Chinese indexes, which takes a few minutes and uses some DashScope embedding quota; later starts reuse them.
+
+- **Data:** accounts, conversations, indexes and knowledge documents are kept in Docker volumes, so they survive `docker compose down` and rebuilds. `docker compose down -v` deletes them.
+- **Reranker:** the container runs without the BGE reranker by default (`RERANKER_ENABLED=false`), so it fits on a 2 GB machine; answers use the fused hybrid ranking. With the model downloaded ([step 3](#3-download-the-bge-reranker-from-hugging-face)) and about 3 GB of RAM to spare, enable it:
+
+  ```powershell
+  docker compose -f docker-compose.yml -f docker-compose.reranker.yml up --build
+  ```
+
+  This mounts `../models` read-only; set `RERANKER_MODEL_DIR` to use another folder.
+- **Port:** the app listens on `127.0.0.1:8000` only. To serve it publicly, put a reverse proxy with HTTPS in front (for example Caddy) and set `COOKIE_SECURE=true`; browsers only allow "Use my location" over HTTPS.
+
+The steps below set up a local development environment without Docker.
 
 <a id="prerequisites"></a>
 
@@ -455,7 +483,8 @@ Running live evaluations (which call the embedding, chat, and judge APIs) is des
 | `CHAT_MODEL_NAME` | Chat model; defaults to `qwen-max` in `config/rag.yml`. The model must support tool calling and be available to your DashScope account. |
 | `EMBEDDING_MODEL_NAME` | Embedding model; defaults to `text-embedding-v4`. |
 | `WEATHERAPI_API_KEY` | Enables WeatherAPI weather and location tools. |
-| `RERANKER_MODEL_PATH` | Local BGE model directory. No default; reranking is skipped with a warning when unset. |
+| `RERANKER_ENABLED` | `true` (default) uses the BGE reranker; `false` turns reranking off on purpose, without a warning, for machines that cannot hold the model. |
+| `RERANKER_MODEL_PATH` | Local BGE model directory. No default; when reranking is enabled but this is unset, it is skipped with a warning. |
 | `RERANKER_DEVICE` | Reranker device; defaults to `cpu`. Use `cuda` only with a compatible PyTorch/CUDA installation. |
 | `KNOWLEDGE_ADMIN_USERS` | Optional comma-separated administrator usernames. |
 | `DATABASE_PATH` | Optional SQLite path; defaults to `storage/chat.sqlite3`. Prefer an absolute path when overriding it. |
@@ -479,6 +508,7 @@ SweepWise/
 ├── model/                  # Model factories and Qwen streaming adapter
 ├── prompts/                # Support, retrieval, and report prompts
 ├── config/                 # Model, retrieval, and data configuration
+├── docker/                 # Container entrypoint (see Dockerfile, docker-compose.yml)
 ├── utils/                  # Language, weather, dates, and record helpers
 ├── data/
 │   ├── en/                 # English knowledge documents

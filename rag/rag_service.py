@@ -3,7 +3,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import PromptTemplate
 from model.factory import chat_model
 from rag.vector_store import VectorStoreService
-from rag.reranker import reranker
+from rag.reranker import reranker, reranker_enabled
 from utils.config_handler import chroma_conf
 from utils.prompt_loader import load_rag_prompts
 from utils.logger_handler import logger
@@ -29,6 +29,8 @@ class RagSummarizeService:
                 self._knowledge_revision = current
             docs = self.retriever.invoke(query)
         warning = ''
+        if not reranker_enabled():
+            return docs[:chroma_conf.get('k', 3)], warning
         try:
             docs = reranker.rerank(query, docs, top_k=chroma_conf.get('k', 3))
         except Exception:
