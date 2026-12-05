@@ -1,0 +1,10 @@
+# Optional: enable the local BGE reranker (needs about 3 GB of RAM for the container).
+#   docker compose -f docker-compose.yml -f docker-compose.reranker.yml up --build
+# RERANKER_MODEL_DIR is the folder that contains bge-reranker-v2-m3/ (default: ../models).
+services:
+  app:
+    environment:
+      RERANKER_ENABLED: "true"
+      RERANKER_MODEL_PATH: /models/bge-reranker-v2-m3
+    volumes:
+      - ${RERANKER_MODEL_DIR:-../models}:/models:ro

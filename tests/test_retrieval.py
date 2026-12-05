@@ -60,3 +60,31 @@ class RetrievalTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RerankerSwitchTests(unittest.TestCase):
+    def retrieve(self, env, rerank):
+        import os
+        from contextlib import nullcontext
+        from unittest.mock import patch
+        from rag.rag_service import RagSummarizeService
+        service = RagSummarizeService.__new__(RagSummarizeService)
+        service.language = 'en'
+        service.retriever = Mock()
+        service.retriever.invoke.return_value = [Document(page_content=t) for t in 'abcde']
+        with patch.dict(os.environ, env), patch('rag.knowledge_storage.lock', return_value=nullcontext()), \
+                patch('rag.knowledge_storage.recover'), patch('rag.knowledge_storage.revision', return_value='r1'), \
+                patch('rag.rag_service.reranker.rerank', side_effect=rerank) as reranker:
+            return service.retrieve('q'), reranker
+
+    def test_disabled_reranker_returns_fused_top_k_without_warning(self):
+        for value in ('false', 'off', '0'):
+            (docs, warning), reranker = self.retrieve({'RERANKER_ENABLED': value}, None)
+            self.assertEqual([d.page_content for d in docs], ['a', 'b', 'c'])
+            self.assertEqual(warning, '')
+            reranker.assert_not_called()
+
+    def test_enabled_reranker_failure_still_warns(self):
+        (docs, warning), _ = self.retrieve({'RERANKER_ENABLED': 'true'}, RuntimeError('no model'))
+        self.assertEqual(len(docs), 3)
+        self.assertIn('BGE', warning)

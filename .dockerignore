@@ -1,0 +1,22 @@
+# Allowlist: send only what the image needs. Secrets, local data, indexes,
+# virtual environments and model weights never enter the build context.
+*
+!agent/
+!backend/
+!config/
+!data/
+!docker/
+!mcp_server/
+!model/
+!prompts/
+!rag/
+!utils/
+!app.py
+!requirements.txt
+!frontend/
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/*browser-check.mjs
+**/__pycache__/
+**/*.pyc
